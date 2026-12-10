@@ -1,0 +1,9 @@
+{
+  "title": "RDFa",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "host-html": "host-html.ttl",
+    "host-xhtml": "host-xhtml.ttl",
+    "alignment": "alignment.ttl"
+  }
+}

@@ -1,0 +1,361 @@
+FILE references/html-rdfa-1.1-20150317.html
+SECTIONS
+title		HTML+RDFa 1.1 - Second Edition
+subtitle	title	Support for RDFa in HTML4 and HTML5
+w3c-recommendation-17-march-2015	title	 W3C  Recommendation  17 March 2015 
+h-abstract	title	 Abstract 
+h-sotd	title	 Status of This Document 
+h-toc	title	 Table of Contents 
+h-introduction	title	  1.  Introduction 
+h-conformance	title	  2.  Conformance 
+h-document-conformance	h-conformance	  2.1  Document Conformance 
+h-rdfa-processor-conformance	h-conformance	  2.2  RDFa Processor Conformance 
+h-user-agent-conformance	h-conformance	  2.3  User Agent Conformance 
+h-extensions-to-rdfa-core-1.1	title	  3.  Extensions to RDFa Core 1.1 
+h-additional-rules	h-extensions-to-rdfa-core-1.1	  3.1  Additional RDFa Processing Rules 
+h-modifying-the-input-document	h-extensions-to-rdfa-core-1.1	  3.2  Modifying the Input Document 
+h-specifying-the-language-for-a-literal	h-extensions-to-rdfa-core-1.1	  3.3  Specifying the Language for a Literal 
+h-invalid-xmlliteral-values	h-extensions-to-rdfa-core-1.1	  3.4  Invalid XMLLiteral Values 
+h-property-copying	h-extensions-to-rdfa-core-1.1	  3.5  Property Copying 
+h-implementing-property-copying	h-property-copying	  3.5.1  Implementing Property Copying 
+h-extensions-to-the-html5-syntax	title	  4.  Extensions to the HTML5 Syntax 
+h-backwards-compatibility	title	  5.  Backwards Compatibility 
+h-xmlns--prefixed-attributes	h-backwards-compatibility	  5.1   @xmlns: -Prefixed Attributes 
+h-conformance-criteria-for-xmlns--prefixed-attributes	h-backwards-compatibility	  5.2  Conformance Criteria for  @xmlns: -Prefixed Attributes 
+h-preserving-namespaces-via-coercion-to-infoset	h-backwards-compatibility	  5.3  Preserving Namespaces via Coercion to Infoset 
+h-infoset-based-processors	h-backwards-compatibility	  5.4  Infoset-based Processors 
+h-extracting-uri-mappings-from-infosets	h-infoset-based-processors	  5.4.1  Extracting URI Mappings from Infosets 
+h-processing-rdfa-attributes	h-infoset-based-processors	  5.4.2  Processing RDFa Attributes 
+h-dom-level-1-and-level-2-based-processors	h-backwards-compatibility	  5.5  DOM Level 1 and Level 2-based Processors 
+h-extracting-uri-mappings-via-dom-level-2	h-dom-level-1-and-level-2-based-processors	  5.5.1  Extracting URI Mappings via DOM Level 2 
+h-processing-rdfa-attributes-1	h-dom-level-1-and-level-2-based-processors	  5.5.2  Processing RDFa Attributes 
+h-about-this-document	title	  A.  About this Document 
+h-history	h-about-this-document	  A.1  History 
+changes	h-about-this-document	  A.2  Change History Since the Last Published Recommendation 
+h-acknowledgments	h-about-this-document	  A.3  Acknowledgments 
+h-references	title	  B.  References 
+h-normative-references	h-references	  B.1  Normative references 
+h-informative-references	h-references	  B.2  Informative references 
+PRODUCTIONS
+PROVISIONS
+h-conformance	MAY	The key words MAY , MUST , MUST NOT , RECOMMENDED , SHOULD , and SHOULD NOT are to be interpreted as described in [ RFC2119 ].
+h-document-conformance	MUST	The following conformance criteria apply to any HTML document including RDFa markup: All document conformance requirements stated as mandatory in the HTML5 specification MUST be met.
+h-document-conformance	MUST	The appropriate Extensions to the HTML5 Syntax , as described in this document, MUST be considered valid and conforming.
+h-document-conformance	SHOULD	All HTML5 elements and attributes SHOULD be used in a way that conforms to [ html5 ].
+h-document-conformance	SHOULD	All RDFa attributes SHOULD be used in a way that is conforms to [ rdfa-core ] and this document.
+h-document-conformance	SHOULD	Non-XML mode HTML+RDFa 1.1 documents SHOULD be labeled with the Internet Media Type text/html as defined in section 12.1 of the HTML5 specification [ html5 ].
+h-document-conformance	SHOULD	XML mode XHTML5+RDFa 1.1 documents SHOULD be labeled with the Internet Media Type application/xhtml+xml as defined in section 12.3 of the HTML5 specification [ html5 ], MUST NOT use a DOCTYPE declaration for XHTML+RDFa 1.0 or XHTML+RDFa 1.1, and SHOULD NOT use the @version attribute.
+h-rdfa-processor-conformance	MUST	The RDFa processor conformance criteria are listed below, all of which are mandatory: An RDFa processor MUST implement all of the mandatory features specified in the RDFa Core 1.1 specification [ rdfa-core ].
+h-rdfa-processor-conformance	MUST	An RDFa processor MUST support any mandatory features described in this specification.
+h-user-agent-conformance	MUST	The user agent conformance criteria are listed below, all of which are mandatory: A user agent MUST conform to all requirements listed in Section 2.2: Conformance Requirements of the HTML5 specification.
+h-user-agent-conformance	MUST	A user agent MUST implement all of the features required by this specification.
+h-user-agent-conformance	MUST	A user agent MUST implement all of the features required in the RDFa Core 1.1 specification, excluding those features which are specifically overridden by this specification as detailed in the Extensions to RDFa Core 1.1 .
+h-extensions-to-rdfa-core-1.1	MUST	An RDFa processor operating on both HTML and XHTML documents, specifically on their resulting DOMs or infosets, MUST apply these processing rules for HTML4, HTML5 and XHTML5 serializations, DOMs and/or infosets.
+h-additional-rules	MUST	When both @lang and @xml:lang are specified on the same element, they MUST have the same value.
+h-additional-rules	MUST	When determining which set of RDFa processing rules to use for documents served with the application/xhtml+xml media type, a conforming RDFa processor MUST look at the value in the DOCTYPE declaration of the document.
+h-additional-rules	MUST	Documents served as application/xhtml+xml , that don't contain a DOCTYPE declaration, and don't specify a @version attribute MUST be interpreted as XHTML5+RDFa 1.1 documents.
+h-additional-rules	MUST	In Section 7.5: Sequence, processing step 3 , if the processor graph feature is supported and if an IRI mapping overwrites a previously existing mapping in the local list of IRI mappings with a different value, the processor MUST generate an appropriate rdfa:PrefixRedefinition warning and place the associated triples into the processor graph .
+h-additional-rules	MUST	If, after this, the value of @rel and/or @rev becomes empty, then the processor MUST act as if the respective attribute is not present.
+h-additional-rules	MUST	In Section 7.5: Sequence, processing step 11 , the HTML5 @datetime attribute MUST be utilized when generating the current property value, unless @content is also present on the same element.
+h-additional-rules	MUST	Otherwise, a plain literal MUST be generated, taking into account the current language .
+h-additional-rules	MUST	In Section 7.5: Sequence, processing step 11 , if the element is time , and the element does not have @datetime or @content attributes, the processor MUST act as if there is a @datetime attribute containing exactly the element's text value.
+h-additional-rules	MUST	However, if an HTML+RDFa document contains the @version attribute on the html element, a conforming RDFa processor MUST examine the value of this attribute.
+h-additional-rules	MUST	If the value matches that of a defined version of RDFa, then the processing rules for that version MUST be used.
+h-additional-rules	MUST	If the value does not match a defined version, or there is no @version attribute, then the processing rules for the most recent version of RDFa 1.1 MUST be used.
+h-modifying-the-input-document	SHOULD	Element nesting issues in HTML documents SHOULD be corrected before the input document is translated into the DOM, a valid tree-based model, on which the RDFa processing rules will operate.
+h-modifying-the-input-document	MAY	Any mechanism that generates a data structure equivalent to the HTML5 or XHTML5 DOM, such as the html5lib library, MAY be used as the mechanism to construct the tree-based model provided as input to the RDFa processing rules.
+h-specifying-the-language-for-a-literal	MAY	According to RDFa Core 1.1 the current language MAY be specified by the host language.
+h-specifying-the-language-for-a-literal	MUST	In order to conform to this specification, RDFa processors MUST use the mechanism described in The lang and xml:lang attributes section of the [ html5 ] specification to determine the language of a node.
+h-specifying-the-language-for-a-literal	RECOMMENDED	If the final encapsulating MIME type for an HTML fragment is not decided on while editing, it is RECOMMENDED that the author specify both @lang and @xml:lang where the value in both attributes is exactly the same.
+h-invalid-xmlliteral-values	MUST	When generating literals of type XMLLiteral, the processor MUST ensure that the output XMLLiteral is a namespace well-formed XML fragment.
+h-invalid-xmlliteral-values	MUST	A namespace well-formed XML fragment has the following properties: The XML fragment, when placed inside of a single root element, MUST validate as well-formed XML.
+h-invalid-xmlliteral-values	MUST	The XML fragment, when placed inside of a single root element, MUST retain all active namespace information.
+h-invalid-xmlliteral-values	MUST	The currently active attributes declared using @xmlns and @xmlns: that are stored in the RDFa processor's current evaluation context in the IRI mappings MUST be preserved in the generated XMLLiteral.
+h-invalid-xmlliteral-values	MUST	The PREFIX value for @xmlns:PREFIX MUST be entirely transformed into lower-case characters when preserving the value in the XMLLiteral.
+h-invalid-xmlliteral-values	MUST	All active namespaces declared via @xmlns , @xmlns: , and @prefix MUST be placed in each top-level element in the generated XMLLiteral, taking care to not overwrite pre-existing namespace values.
+h-invalid-xmlliteral-values	MUST	An RDFa processor that transforms the XML fragment MUST use the Coercing an HTML DOM into an infoset algorithm, as specified in the HTML5 specification, followed by the algorithm defined in the Serializing XHTML Fragments section of the HTML5 specification.
+h-invalid-xmlliteral-values	MUST NOT	If an error or exception occurs at any point during the transformation, the triple containing the XMLLiteral MUST NOT be generated.
+h-invalid-xmlliteral-values	SHOULD	The → symbol is used to denote that the line is a continuation of the previous line and is included purely for the purposes of readability: Example 3 : Namespace preservation markup <p xmlns:ex="http://example.org/vocab#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"> Two rectangles (the example markup for them are stored in a triple): <svg xmlns =" http://www.w3.org/2000/svg " property="ex:markup" datatype="rdf:XMLLiteral"> →<rect width="300" height="100" style="fill:rgb(0,0,255);stroke-width:1; stroke:rgb(0,0,0)"/> →<rect width="50" height="50" style="fill:rgb(255,0,0);stroke-width:2;stroke:rgb(0,0,0)"/></svg> </p> The markup above SHOULD produce the following triple, which preserves the xmlns declaration in the markup by injecting the @xmlns attribute in the rect elements: Example 4 : Namespace preservation triple <> <http://example.org/vocab#markup> """<rect xmlns="http://www.w3.org/2000/svg" width="300" →height="100" style="fill:rgb(0,0,255);stroke-width:1; stroke:rgb(0,0,0)"/> →<rect xmlns="http://www.w3.org/2000/svg" width="50" →height="50" style="fill:rgb(255,0,0);stroke-width:2; →stroke:rgb(0,0,0)"/>"""^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .
+h-invalid-xmlliteral-values	SHOULD	Similarly, compound document elements that reside in different namespaces must have their namespace declarations preserved: Example 5 : Namespace preservation for compound document elements <p xmlns:ex="http://example.org/vocab#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:fb="http://www.facebook.com/2008/fbml" > This is how you markup a user in FBML: <span property="ex:markup" datatype="rdf:XMLLiteral"> →<span><fb:user uid="12345">The User</fb:user></span> →</span> </p> The markup above SHOULD produce the following triple, which preserves the fb namespace in the corresponding triple: Example 6 : Namespace element preservation triple <> <http://example.org/vocab#markup> """<span xmlns:fb="http://www.facebook.com/2008/fbml" > →<fb:user uid="12345"></fb:user> →</span>"""^^<http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral> .
+h-implementing-property-copying	MUST	Once the output graph is generated following the processing steps defined in Section 7.5: Sequence of the RDFa Core 1.1 specification [ rdfa-core ], and the Extensions to the HTML5 Syntax defined in this specification, processors MUST update the output graph using the following rules: Run the following rule for each rdfa:copy statement in the output graph , and for each new rdfa:copy statement added as a result of property copying until no new triples are added to the output graph : Rule name If output graph contains then add pattern-copy ?subject rdfa:copy ?target ?target rdf:type rdfa:Pattern ?target ?predicate ?object ?subject ?predicate ?object Finally, run this rule to remove utilized rdfa:copy statements and rdfa:Pattern resources from the output graph : Rule name If output graph contains then remove pattern-clean ?subject rdfa:copy ?target ?target rdf:type rdfa:Pattern ?target ?predicate ?object ?subject rdfa:copy ?target ?subject rdf:type rdfa:Pattern ?target ?predicate ?object Note Implementers should be aware that a simplistic implementation of the pattern-copy rule may lead to an infinite loop when handling circular dependencies.
+h-extensions-to-the-html5-syntax	MUST	There are a few attributes that are added as extensions to the HTML5 syntax in order to fully support RDFa: If HTML+RDFa Lite document conformance is desired, all RDFa attributes and valid values (including CURIEs), as listed in RDFa Lite 1.1, Section 2: The Attributes , MUST be allowed and validate as conforming when used in an HTML4, HTML5 or XHTML5 document.
+h-extensions-to-the-html5-syntax	MUST	If HTML+RDFa document conformance is desired, all RDFa attributes and valid values (including CURIEs), as listed in RDFa Core 1.1, Section 2.1: The RDFa Attributes , MUST be allowed and validate as conforming when used in an HTML4, HTML5 or XHTML5 document.
+h-extensions-to-the-html5-syntax	MUST	If the @property RDFa attribute is present on the link or meta elements, they MUST be viewed as conforming if used in the body of the document.
+h-extensions-to-the-html5-syntax	MUST	More specifically, when link or meta elements contain the RDFa @property attribute and are used in the body of an HTML5 document, they MUST be considered flow content .
+h-extensions-to-the-html5-syntax	MUST	If the RDFa @property attribute is present on the meta element, neither the @name , @http-equiv , nor @charset attributes are required and the @content attribute MUST be specified.
+h-backwards-compatibility	SHOULD NOT	Web page authors SHOULD NOT use @xmlns: to express prefix mappings in RDFa 1.1 documents.
+h-backwards-compatibility	SHOULD	Web page authors SHOULD use the @prefix attribute to specify prefix mappings.
+h-xmlns--prefixed-attributes	MUST	CURIE prefix mappings specified using attributes prepended with @xmlns: MUST be processed using the algorithm defined in section 4.4.1: Extracting URI Mappings from Infosets for infoset-based processors, or section 4.5.1: Extracting URI Mappings from DOMs for DOM Level 2-based processors.
+h-xmlns--prefixed-attributes	MUST	For CURIE prefix mappings using the @prefix attribute, Section 7.5: Sequence, step 3 MUST be used to process namespace values.
+h-xmlns--prefixed-attributes	SHOULD	Since CURIE prefix mappings have been specified using @xmlns: , and since HTML attribute names are case-insensitive, CURIE prefix names declared using the @xmlns: attribute-name pattern xmlns:<PREFIX>="<URI>" SHOULD be specified using only lower-case characters.
+h-xmlns--prefixed-attributes	SHOULD	For example, the text " @xmlns: " and the text in "<PREFIX>" SHOULD be lower-case only.
+h-conformance-criteria-for-xmlns--prefixed-attributes	MUST	Since RDFa 1.0 documents may contain attributes starting with @xmlns: to specify CURIE prefixes, any attribute starting with a case-insensitive match on the text string " @xmlns: " MUST be preserved in the DOM or other tree-like model that is passed to the RDFa Processor.
+h-conformance-criteria-for-xmlns--prefixed-attributes	MUST	For documents conforming to this specification, attributes with names that have a case insensitive prefix matching " @xmlns: " MUST be considered conforming.
+h-conformance-criteria-for-xmlns--prefixed-attributes	SHOULD	Conformance checkers SHOULD accept attribute names that have a case insensitive prefix matching " @xmlns: " as conforming.
+h-conformance-criteria-for-xmlns--prefixed-attributes	SHOULD	Conformance checkers SHOULD generate warnings noting that the use of @xmlns: is deprecated.
+h-conformance-criteria-for-xmlns--prefixed-attributes	MAY	Conformance checkers MAY report the use of xmlns: as an error.
+h-conformance-criteria-for-xmlns--prefixed-attributes	MUST	All attributes starting with a case insensitive prefix matching " @xmlns: " MUST conform to the production rules outlined in Namespaces in XML [ xml-names11 ], Section 3: Declaring Namespaces .
+h-conformance-criteria-for-xmlns--prefixed-attributes	MUST NOT	Documents that contain @xmlns: attributes that do not conform to Namespaces in XML MUST NOT be accepted as conforming.
+h-processing-rdfa-attributes-1	MAY	Note When extracting values from @href and @src , web authors and developers should note that certain values MAY be transformed if accessed via the DOM versus a non-DOM processor.
+FILE references/rdfa-core-1.1-20150317.html
+SECTIONS
+title		RDFa Core 1.1 - Third Edition
+subtitle	title	Syntax and processing rules for embedding RDF through attributes
+w3c-recommendation-17-march-2015	title	 W3C  Recommendation  17 March 2015 
+h-abstract	title	 Abstract 
+how-to-read-this-document	h-abstract	 How to Read this Document 
+h-sotd	title	 Status of This Document 
+h-toc	title	 Table of Contents 
+h-s_motivation	title	  1.  Motivation 
+h-s_syntax_overview	title	  2.  Syntax Overview 
+h-rdfa-attributes	h-s_syntax_overview	  2.1  The RDFa Attributes 
+h-examples	h-s_syntax_overview	  2.2  Examples 
+h-s_rdfterminology	title	  3.  RDF Terminology 
+h-statements	h-s_rdfterminology	  3.1  Statements 
+h-triples	h-s_rdfterminology	  3.2  Triples 
+h-t-iri-reference	h-s_rdfterminology	  3.3  IRI References 
+h-plain-literals	h-s_rdfterminology	  3.4  Plain Literals 
+h-typed-literals	h-s_rdfterminology	  3.5  Typed Literals 
+h-turtle	h-s_rdfterminology	  3.6  Turtle 
+h-graphs	h-s_rdfterminology	  3.7  Graphs 
+h-compact-uri-expressions	h-s_rdfterminology	  3.8  Compact URI Expressions 
+h-markup-fragments-and-rdfa	h-s_rdfterminology	  3.9  Markup Fragments and RDFa 
+h-a-description-of-rdfa-in-rdf-terms	h-s_rdfterminology	  3.10  A Description of RDFa in RDF Terms 
+h-conformance	title	  4.  Conformance 
+h-processorconf	h-conformance	  4.1  RDFa Processor Conformance 
+h-hostlangconf	h-conformance	  4.2  RDFa Host Language Conformance 
+h-xmlrdfaconformance	h-conformance	  4.3  XML+RDFa Document Conformance 
+h-s_syntax	title	  5.  Attributes and Syntax 
+h-attribute_roles	h-s_syntax	  5.1  Roles of attributes 
+h-white_space	h-s_syntax	  5.2  White space within attribute values 
+h-s_curies	title	  6.  CURIE Syntax Definition 
+h-why-curies-and-not-qnames	h-s_curies	  6.1  Why CURIEs and not QNames? 
+h-s_model	title	  7.  Processing Model 
+h-overview	h-s_model	  7.1  Overview 
+h-evaluation-context	h-s_model	  7.2  Evaluation Context 
+h-s_chaining	h-s_model	  7.3  Chaining 
+h-s_curieprocessing	h-s_model	  7.4  CURIE and IRI Processing 
+h-scoping-of-prefix-mappings	h-s_curieprocessing	  7.4.1  Scoping of Prefix Mappings 
+h-general-use-of-curies-in-attributes	h-s_curieprocessing	  7.4.2  General Use of CURIEs in Attributes 
+h-s_terms	h-s_curieprocessing	  7.4.3  General Use of Terms in Attributes 
+h-use-of-curies-in-specific-attributes	h-s_curieprocessing	  7.4.4  Use of CURIEs in Specific Attributes 
+h-s_blanknodes	h-s_curieprocessing	  7.4.5  Referencing Blank Nodes 
+h-s_sequence	h-s_model	  7.5  Sequence 
+h-processor-status	h-s_model	  7.6  Processor Status 
+h-accessing-the-processor-graph	h-processor-status	  7.6.1  Accessing the Processor Graph 
+h-processor-graph-terms	h-processor-status	  7.6.2  Processor Graph Terms 
+h-vocabulary-expansion	h-s_model	  7.7  Vocabulary Expansion 
+h-s_rdfaindetail	title	  8.  RDFa Processing in detail 
+h-changing-the-evaluation-context	h-s_rdfaindetail	  8.1  Changing the Evaluation Context 
+h-setting-the-current-subject	h-changing-the-evaluation-context	  8.1.1  Setting the current subject 
+h-the-current-document	h-setting-the-current-subject	  8.1.1.1  The current document 
+h-using-about	h-setting-the-current-subject	  8.1.1.2  Using  @about  
+h-typing-resources-with-typeof	h-setting-the-current-subject	  8.1.1.3  Typing resources with  @typeof  
+s_chaining_property_typeof	h-typing-resources-with-typeof	  8.1.1.3.1  Chaining with  @property  and  @typeof  
+h-determining-the-subject-with-neither-about-nor-typeof	h-setting-the-current-subject	  8.1.1.4  Determining the subject with neither  @about  nor  @typeof  
+h-inheriting-subject-from-resource	h-determining-the-subject-with-neither-about-nor-typeof	  8.1.1.4.1  Inheriting subject from  @resource  
+h-inheriting-an-anonymous-subject	h-determining-the-subject-with-neither-about-nor-typeof	  8.1.1.4.2  Inheriting an anonymous subject 
+h-s_completing_incomplete_triples	h-s_rdfaindetail	  8.2  Completing incomplete triples 
+h-object-resolution	h-s_rdfaindetail	  8.3  Object resolution 
+h-object-resolution-for-the-property-attribute	h-object-resolution	  8.3.1  Object resolution for the  @property  attribute 
+h-plain-literals-1	h-object-resolution-for-the-property-attribute	  8.3.1.1  Plain Literals 
+h-language-tags	h-plain-literals-1	  8.3.1.1.1  Language Tags 
+h-typed-literals-1	h-object-resolution-for-the-property-attribute	  8.3.1.2  Typed Literals 
+h-s-xml-literals	h-object-resolution-for-the-property-attribute	  8.3.1.3   XML Literals  
+h-iri-object-resolution	h-object-resolution	  8.3.2  IRI object resolution 
+h-using-resource-to-set-the-object	h-iri-object-resolution	  8.3.2.1  Using  @resource  to set the object 
+h-using-href-or-src-to-set-the-object	h-iri-object-resolution	  8.3.2.2  Using  @href  or  @src  to set the object 
+s_Incomplete_Triples	h-iri-object-resolution	  8.3.2.3  Incomplete triples 
+h-list-generation	h-s_rdfaindetail	  8.4  List Generation 
+h-s_initialcontexts	title	  9.  RDFa Initial Contexts 
+h-s_vocab_expansion	title	  10.  RDFa Vocabulary Expansion 
+h-s_vocab_expansion_details	h-s_vocab_expansion	  10.1  Details of the RDFa Vocabulary Expansion 
+h-s_vocab_entailment	h-s_vocab_expansion_details	  10.1.1   RDFa Vocabulary Entailment  
+h-s_expansion_control	h-s_vocab_expansion	  10.2  Vocabulary Expansion Control of RDFa Processors 
+h-s_vocab_guidelines	h-s_expansion_control	  10.2.1  Notes to RDFa Vocabulary Implementations and Publishing 
+h-s_datatypes	title	  A.  CURIE Datatypes 
+h-xml-schema-definition	h-s_datatypes	  A.1  XML Schema Definition 
+h-xml-dtd-definition	h-s_datatypes	  A.2  XML DTD Definition 
+h-vocabulary	title	  B.  The RDFa Vocabulary 
+h-term-prefix-definitions-vocabulary	h-vocabulary	  B.1  Term and Prefix Assignments 
+h-processor-graph-reporting	h-vocabulary	  B.2  Processor Graph Reporting 
+h-vocabulary-relationship	h-vocabulary	  B.3  Term for vocabulary expansion 
+h-a_history	title	  C.  Changes 
+h-major-differences-since-the-last-published-recommentation	h-a_history	  C.1  Major differences since the Last Published Recommentation 
+h-major-differences-with-rdfa-syntax-1.0	h-a_history	  C.2  Major differences with RDFa Syntax 1.0 
+h-a_acks	title	  D.  Acknowledgments 
+h-references	title	  E.  References 
+h-normative-references	h-references	  E.1  Normative references 
+h-informative-references	h-references	  E.2  Informative references 
+PRODUCTIONS
+PROVISIONS
+h-conformance	MAY	The key words MAY , MUST , MUST NOT , RECOMMENDED , SHOULD , and SHOULD NOT are to be interpreted as described in [ RFC2119 ].
+h-processorconf	MUST	A conforming RDFa Processor MUST make available to a consuming application a single RDF graph containing all possible triples generated by using the rules in the Processing Model section.
+h-processorconf	MAY	The term processor graph is used to denote the collection of all informational, warning, and error triples that MAY be generated by the RDFa Processor to report its status .
+h-processorconf	MUST NOT	The output graph and the processor graph are separate graphs and MUST NOT be stored in the same graph by the RDFa Processor.
+h-processorconf	MAY	A conforming RDFa Processor MAY make available additional triples that have been generated using rules not described here, but these triples MUST NOT be made available in the output graph .
+h-processorconf	MUST	(Whether these additional triples are made available in one or more additional RDF graph s is implementation-specific, and therefore not defined here.) A conforming RDFa Processor MUST preserve white space in both plain literal s and XML literals .
+h-processorconf	SHOULD	To ensure maximum consistency between processing environments, authors SHOULD remove any unnecessary white space in their plain and XML Literal content.
+h-processorconf	MUST	A conforming RDFa Processor MUST examine the media type of a document it is processing to determine the document's Host Language.
+h-processorconf	MUST	If the RDFa Processor is unable to determine the media type, or does not support the media type, the RDFa Processor MUST process the document as if it were media type application/xml .
+h-processorconf	MAY	A Host Language MAY specify additional announcement mechanisms.
+h-processorconf	MAY	Note A conforming RDFa Processor MAY use additional mechanisms (e.g., the DOCTYPE, a file extension, the root element, an overriding user-defined parameter) to attempt to determine the Host Language if the media type is unavailable.
+h-hostlangconf	MUST	Host Languages that incorporate RDFa must adhere to the following: All of the facilities required in this specification MUST be included in the Host Language.
+h-hostlangconf	MUST	The required attributes defined in this specification MUST be included in the content model of the Host Language.
+h-hostlangconf	SHOULD	If the Host Language uses XML Namespaces [ XML-NAMES ], the attributes in this specification SHOULD be defined in 'no namespace' (e.g., when the attributes are used on elements in the Host Language's namespace, they can be used with no qualifying prefix: <myml:myElement property="license"> ).
+h-hostlangconf	MUST	When a Host Language does not use the attributes in 'no namespace', they MUST be referenced via the XHTML Namespace ( http://www.w3.org/1999/xhtml ).
+h-hostlangconf	MUST	If the Host Language has its own definition for any attribute defined in this specification, that definition MUST be such that the processing required by this specification remains possible when the attribute is used in a way consistent with the requirements herein.
+h-hostlangconf	MAY	The Host Language MAY specify an initial context (e.g., IRI mappings and/or a definition of terms or a default vocabulary IRI).
+h-hostlangconf	SHOULD	Such an initial context SHOULD be defined using the conventions defined in RDFa Initial Contexts .
+h-xmlrdfaconformance	MUST	Such documents must meet all of the following criteria: The document MUST be well-formed as defined in [ XML10-4e ].
+h-xmlrdfaconformance	SHOULD	The document SHOULD use the attributes defined in this specification in 'no namespace' (e.g., when the attributes are used on elements they are used with no qualifying prefix: <myml:myElement property="license"> ).
+h-s_syntax	MUST	The value of this attribute MUST be ignored.
+h-white_space	MUST	This specification defines white space as: whitespace ::= (#x20 | #x9 | #xD | #xA)+ When attributes accept a white space separated list of tokens, an RDFa Processor MUST ignore any leading or trailing white space.
+h-s_curies	MUST	When expanded, the resulting IRI MUST be a syntactically valid IRI [ RFC3987 ].
+h-s_curies	MUST NOT	RDFa Host Languages MUST NOT define a 'no prefix' mapping.
+h-s_curies	MUST NOT	An RDFa Processor MUST NOT treat an XML-NAMES 'default namespace' declaration as if it were setting the 'default prefix'.
+h-s_curies	SHOULD NOT	A document SHOULD NOT define a mapping for the '_' prefix.
+h-s_curies	MUST	A Conforming RDFa Processor MUST ignore any definition of a mapping for the '_' prefix.
+h-s_curies	MUST	If there is no current default prefix mapping, then this is not a valid CURIE and MUST be ignored.
+h-overview	MUST	However, to be conforming, an RDFa Processor MUST act as if at a minimum the rules in this section are applied, and a single RDF graph produced.
+h-overview	MUST NOT	As described in the RDFa Processor Conformance section, any additional triples generated MUST NOT appear in the output graph .
+h-overview	MAY	They MAY be included in the processor graph .
+h-evaluation-context	MAY	Host Languages MAY define an initial list.
+h-evaluation-context	MAY	Host Languages MAY define an initial setting.
+h-s_curieprocessing	MUST	RDF deals with complete IRIs (not relative paths); when converting RDFa to triples, any relative IRIs MUST be resolved relative to the base IRI, using the algorithm defined in section 6.5 of RFC 3987 [ RFC3987 ], Reference Resolution .
+h-s_curieprocessing	MUST	If it is not a valid CURIE, the value MUST be ignored.
+h-s_curieprocessing	MUST	When that happens, the attribute MUST be treated as if it were empty.
+h-general-use-of-curies-in-attributes	MUST	If the value is surrounded by square brackets, then the content within the brackets is always evaluated according to the rules in CURIE Syntax Definition - and if that content is not a CURIE, then the content MUST be ignored.
+h-general-use-of-curies-in-attributes	MUST	</div> Since non-CURIE values MUST be ignored, the following value in @about would not set a new subject, since @about does not permit the use of TERM s, and the CURIE has no prefix separator.
+h-s_terms	MUST	Otherwise, the term has no associated IRI and MUST be ignored.
+h-use-of-curies-in-specific-attributes	MUST	Any value that matches a defined term MUST be expanded into a reference to the corresponding IRI.
+h-s_blanknodes	MUST	If a subject or object is defined using a CURIE, and that CURIE explicitly names a bnode , then a Conforming Processor MUST create the bnode when it is encountered during parsing.
+h-s_blanknodes	MUST	The RDFa Processor MUST also ensure that no bnode created automatically (e.g., as a result of chaining ) has a name that collides with a bnode that is defined by explicit reference in a CURIE.
+h-s_sequence	MUST	If the value is empty, then the local default vocabulary MUST be reset to the Host Language defined default (if any).
+h-s_sequence	SHOULD	For backward compatibility, RDFa Processors SHOULD also permit the definition of mappings via @xmlns .
+h-s_sequence	MUST	(Note that prefix mapping via @xmlns is deprecated, and may be removed in a future version of this specification.) When xmlns is supported, such mappings MUST be processed before processing any mappings from @prefix on the same element.
+h-s_sequence	MUST	Regardless of how the mapping is declared, the value to be mapped MUST be converted to lower case , and the IRI is not processed in any way; in particular if it is a relative path it MUST NOT be resolved against the current base .
+h-s_sequence	SHOULD NOT	Authors SHOULD NOT use relative paths as the IRI.
+h-s_sequence	MAY	The current element is also parsed for any language information, and if present, current language is set accordingly; Host Languages that incorporate RDFa MAY provide a mechanism for specifying the natural language of an element and its contents (e.g., XML provides the general-purpose XML attribute @xml:lang ).
+h-s_sequence	MUST	Note In order to maintain maximum portability of this literal, any children of the current node that are elements MUST have the current XML namespace declarations (if any) declared on the serialized element.
+h-s_sequence	MUST	Since the child element node could also declare new XML namespaces, the RDFa Processor MUST be careful to merge these together when generating the serialized element definition.
+h-s_sequence	MUST	For avoidance of doubt, any re-declarations on the child node MUST take precedence over declarations that were active on the current node.
+h-processor-status	MUST	If an RDFa Processor supports the generation of a processor graph , then it MUST generate a set of triples when the following processing issues occur: An rdfa:Error MUST be generated when the document fails to be fully processed as a result of non-conformant Host Language markup.
+h-processor-status	MUST	A rdfa:Warning MUST be generated when a CURIE prefix fails to be resolved.
+h-processor-status	MUST	A rdfa:Warning MUST be generated when a Term fails to be resolved.
+h-processor-status	MAY	Other implementation-specific rdfa:Info , rdfa:Warning , or rdfa:Error triples MAY be generated by the RDFa Processor.
+h-accessing-the-processor-graph	MUST	For Event-based RDFa Processors, the software MUST allow the developer to register a function or callback that is called when a triple is generated for the processor graph .
+h-accessing-the-processor-graph	MAY	The callback MAY be the same as the one that is used for the output graph as long as it can be determined if a generated triple belongs in the processor graph or the output graph .
+h-accessing-the-processor-graph	MUST	For whole-graph RDFa Processors, the software MUST allow the developer to specify if they would like to retrieve the output graph , the processor graph , or both graphs as a single, combined graph from the RDFa Processor.
+h-accessing-the-processor-graph	MUST	If the graph preference is not specified, the output graph MUST be returned.
+h-accessing-the-processor-graph	MUST	For this class of RDFa Processor, the software MUST allow the caller to specify if they would like to retrieve the output graph , the processor graph , or both graphs as a single, combined graph from the web service.
+h-accessing-the-processor-graph	MUST	The rdfagraph query parameter MUST be used to specify the value.
+h-accessing-the-processor-graph	MUST	If the graph preference is not specified, the output graph MUST be returned.
+h-processor-graph-terms	SHOULD	Finally, error and warning instances SHOULD use the dc:description and dc:date properties.
+h-vocabulary-expansion	MAY	Processors MAY perform vocabulary expansion by utilizing limited RDFS and OWL entailment rules, as described in RDFa Vocabulary Expansion .
+h-s_initialcontexts	MUST	These documents MUST be defined in an approved RDFa Host Language (currently XML+RDFa, XHTML+RDFa [ XHTML-RDFA ], and HTML+RDFa [ HTML-RDFA ]).
+h-s_initialcontexts	MAY	They MAY also be defined in other formats (e.g., RDF/XML [ RDF-SYNTAX-GRAMMAR ], or Turtle [ TURTLE ]).
+h-s_initialcontexts	MUST NOT	Note: These triples MUST NOT be co-mingled with the triples being extracted from any other IRI.
+h-s_initialcontexts	MUST	When an RDFa Initial Context is defined using an RDF serialization, it MUST use the vocabulary terms above to declare the components of the context.
+h-s_initialcontexts	RECOMMENDED	Note Caching of the relevant triples retrieved via this mechanism is RECOMMENDED .
+h-s_initialcontexts	RECOMMENDED	Embedding definitions for well known, stable RDFa Initial Contexts in the implementation is RECOMMENDED .
+h-s_initialcontexts	MUST	Note The object literal for the rdfa:uri predicate MUST be an absolute IRI.
+h-s_initialcontexts	MUST	The object literal for the rdfa:term predicate MUST match the production for term .
+h-s_initialcontexts	MUST	The object literal for the rdfa:vocabulary predicate MUST be an absolute IRI.
+h-s_initialcontexts	MUST NOT	If one of the objects is not a literal, does not match its associated production, if there is more than one rdfa:vocabulary predicate, or if there are additional rdfa:uri or rdfa:term predicates sharing the same subject, an RDFa Processor MUST NOT create the associated mapping.
+h-s_vocab_expansion	MAY	Vocabulary expansion MAY be performed as part of a larger RDF toolset including, for example, an OWL 2 RL reasoner.
+h-s_vocab_expansion	MAY	Alternatively, using vocabulary data added to the output graph in processing step 2 of Sequence , expansion MAY also be done using a separate and dedicated (e.g., rule based) reasoner after the output graph has been generated, or as the last processing step by an RDFa processor.
+h-s_vocab_expansion_details	MAY	Once the output graph is generated following the processing steps defined in Sequence , processors MAY perform the following processing steps on the output graph.
+h-s_vocab_expansion_details	MUST	(An RDFa processor capable of vocabulary expansion MUST accept an RDF graph serialized in RDFa, and SHOULD accept other standard serialization formats of RDF such as RDF/XML [ RDF-SYNTAX-GRAMMAR ] and Turtle [ TURTLE ].) Note Note that if, in the second step, a particular vocabulary is serialized in RDFa, that particular graph is not expected to undergo any vocabulary expansion on its own.
+h-s_vocab_expansion_details	SHOULD NOT	The processor SHOULD NOT add the triples appearing in the vocabulary graph only.
+h-s_expansion_control	MUST NOT	If an RDFa processor provides vocabulary expansion, it MUST NOT be performed by default.
+h-s_expansion_control	MUST	Instead, the processor MUST provide an option, vocab_expansion , which, when used, instructs the RDFa processor to perform a vocabulary expansion before returning the output graph.
+h-s_vocab_guidelines	RECOMMENDED	For RDFa Processors caching the relevant graphs retrieved via this mechanism is RECOMMENDED .
+h-s_vocab_guidelines	SHOULD	For publishers of vocabularies, the IRI for the vocabularies SHOULD be dereferenceable, and should return an RDF graph with the vocabulary description.
+h-s_vocab_guidelines	SHOULD	This vocabulary description SHOULD be available encoded in RDFa, and MAY also be available in other RDF serialization syntaxes (using content negotiation to choose among the different formats).
+h-s_vocab_guidelines	SHOULD	If possible, vocabulary descriptions SHOULD include subproperty and subclass statements linking the vocabulary terms to other, well-known vocabularies.
+h-s_vocab_guidelines	SHOULD	Finally, HTTP responses SHOULD include fields usable for cache control, e.g., expiration date.
+h-major-differences-with-rdfa-syntax-1.0	MUST	If there are places in the document where an object literal MUST be an XMLLiteral, use datatype='rdf:XMLLiteral' .
+h-major-differences-with-rdfa-syntax-1.0	MUST	If there are places in the document where an object literal MUST be a plain literal, use datatype='' .
+h-major-differences-with-rdfa-syntax-1.0	MUST	If there are places in the document where an object literal MUST be an XMLLiteral, use datatype='rdf:XMLLiteral' .
+h-major-differences-with-rdfa-syntax-1.0	MUST	If there are places in the document where an object literal MUST be a plain literal, use datatype='' .
+FILE references/rdfa-lite-1.1-20150317.html
+SECTIONS
+title		RDFa Lite 1.1 - Second Edition
+w3c-recommendation-17-march-2015	title	 W3C  Recommendation  17 March 2015 
+h-abstract	title	 Abstract 
+h-sotd	title	 Status of This Document 
+h-toc	title	 Table of Contents 
+h-introduction	title	  1.  Introduction 
+h-the-attributes	title	  2.  The Attributes 
+h-vocab-typeof-and-property	h-the-attributes	  2.1  vocab, typeof, and property 
+h-resource	h-the-attributes	  2.2  resource 
+h-prefix	h-the-attributes	  2.3  prefix 
+h-conformance	title	  3.  Conformance 
+h-document-conformance	h-conformance	  3.1  Document Conformance 
+changes	title	  4.  Change History Since the Last Published Recommentation 
+h-references	title	  A.  References 
+h-normative-references	h-references	  A.1  Normative references 
+h-informative-references	h-references	  A.2  Informative references 
+PRODUCTIONS
+PROVISIONS
+h-conformance	MAY	The key words MAY , MUST , MUST NOT , and SHOULD are to be interpreted as described in [ RFC2119 ].
+h-document-conformance	MUST	In order for a document to be labeled as a conforming RDFa Lite 1.1 document : It MUST only require the facilities described as mandatory in its Host Language.
+h-document-conformance	MUST NOT	It MUST NOT use any additional RDFa attributes other than vocab , typeof , property , resource , and prefix ; it may also use href and src , when the Host Language authorizes the usage of those attributes.
+h-document-conformance	SHOULD	However, even if authorized by the Host Language, the usage of rel and rev SHOULD be restricted to non-RDFa usage patterns, as defined by the Host Language.
+h-document-conformance	SHOULD	All RDFa attributes SHOULD be used in a way that is conformant with [ rdfa-core ].
+h-document-conformance	MAY	In XML-based languages, a document MAY still be labeled as a conforming RDFa Lite 1.1 document as long as the usage of the xmlns attribute is not used to declare CURIE prefixes.
+h-document-conformance	MUST	If additional non-RDFa Lite attributes are used from the RDFa Core 1.1 specification, the document MUST be referred to as a conforming RDFa 1.1 document .
+h-document-conformance	MAY	All conforming RDFa Lite 1.1 documents MAY be referred to as conforming RDFa 1.1 documents.
+FILE references/xhtml-rdfa-1.1-20150317.html
+SECTIONS
+title		XHTML+RDFa 1.1 - Third Edition
+subtitle	title	Support for RDFa via XHTML Modularization
+w3c-recommendation-17-march-2015	title	 W3C  Recommendation  17 March 2015 
+h-abstract	title	 Abstract 
+h-sotd	title	 Status of This Document 
+h-toc	title	 Table of Contents 
+h-s_intro	title	  1.  Introduction 
+h-conformance	title	  2.  Conformance 
+docconf	h-conformance	  2.1  Document Conformance 
+uaconf	h-conformance	  2.2  User Agent Conformance 
+s_xhtmlRules	title	  3.  Additional RDFa Processing Rules 
+s_xhtmlrdfa	title	  4.  XHTML+RDFa 1.1 Definition 
+s_metaAttributes	title	  5.  Metainformation Attributes Module 
+col_Metainformation	s_metaAttributes	  5.1  Metainformation Attributes Collection 
+initialContext	s_metaAttributes	  5.2  XHTML RDFa Initial Context 
+a_xhtmlrdfa_schema	title	  A.  XHTML+RDFa XML Schema 
+a_Schema_xhtml_metaAttributes_module	a_xhtmlrdfa_schema	  A.1  XHTML Metainformation Attributes Module 
+a_Schema_content_model	a_xhtmlrdfa_schema	  A.2  XHTML+RDFa Schema Content Model Module 
+a_Schema_modules	a_xhtmlrdfa_schema	  A.3  XHTML+RDFa Schema Modules 
+a_Schema_driver	a_xhtmlrdfa_schema	  A.4  XHTML+RDFa XML Schema Driver Module 
+a_xhtmlrdfa_dtd	title	  B.  XHTML+RDFa Document Type Definition 
+a_DTD_xhtml_metaAttributes_module	a_xhtmlrdfa_dtd	  B.1  XHTML Metainformation Attributes Module 
+a_DTD_content_model	a_xhtmlrdfa_dtd	  B.2  XHTML+RDFa Content Model Module 
+a_DTD_driver	a_xhtmlrdfa_dtd	  B.3  XHTML+RDFa Driver Module 
+a_xhtml11_catalog	a_xhtmlrdfa_dtd	  B.4  SGML Open Catalog Entry for XHTML+RDFa 
+a_deployment	title	  C.  Deployment Advice 
+a_history	title	  D.  Change History 
+a_acks	title	  E.  Acknowledgments 
+h-references	title	  F.  References 
+h-normative-references	h-references	  F.1  Normative references 
+h-informative-references	h-references	  F.2  Informative references 
+PRODUCTIONS
+PROVISIONS
+h-conformance	MAY	The key words MAY , MUST , and SHOULD are to be interpreted as described in [ RFC2119 ].
+docconf	MUST	Such a document satisfies the following criteria: The document MUST conform to the constraints expressed in the schemas in Appendix&nbsp;A - XHTML+RDFa XML Schema and Appendix&nbsp;B - XHTML+RDFa Document Type Definition .
+docconf	MUST	The local part of the root element of the document MUST be html .
+docconf	MUST	The start tag of the root element of the document MUST explicitly contain a default namespace declaration for the XHTML namespace [ XML-NAMES11 ].
+docconf	MAY	The start tag MAY also contain the declaration of the XML Schema Instance Namespace and an XML Schema Instance schemaLocation attribute [ XMLSCHEMA11-2 ].
+docconf	MAY	There MAY Be a @version attribute on the html element with the value "XHTML+RDFa 1.1".
+docconf	SHOULD	XHTML document authors SHOULD use XML declarations in all their documents.
+docconf	MUST	XHTML document authors MUST use an XML declaration when the character encoding of the document is other than the default UTF-8 or UTF-16 and no encoding is specified by a higher-level protocol.
+docconf	SHOULD	XHTML+RDFa documents SHOULD be labeled with the Internet Media Type "application/xhtml+xml" as defined in [ RFC3236 ].
+uaconf	MUST	A conforming user agent MUST support all of the features required in this specification.
+s_xhtmlRules	MUST	When an XHTML+RDFa document uses @version on the html element, a conforming RDFa Processor MUST examine the value of this attribute.
+s_xhtmlRules	MUST	If the value matches that of a defined version of XHTML+RDFa, then the processing rules for that version MUST be used.
+s_xhtmlrdfa	MUST	When both lang and xml:lang are specified on the same element, they MUST have the same value.
+a_DTD_driver	REQUIRED	--> <!ENTITY % script.attlist "IGNORE" > <!ENTITY % xhtml-script.module "INCLUDE" > <![%xhtml-script.module;[ <!ENTITY % xhtml-script.mod PUBLIC "-//W3C//ELEMENTS XHTML Scripting 1.0//EN" "http://www.w3.org/MarkUp/DTD/xhtml-script-1.mod" > %xhtml-script.mod;]]> <!ATTLIST %script.qname; %XHTML.xmlns.attrib; %id.attrib; %Metainformation.attrib; href %URI.datatype; #IMPLIED xml:space ( preserve ) #FIXED 'preserve' charset %Charset.datatype; #IMPLIED type %ContentType.datatype; #REQUIRED src %URI.datatype; #IMPLIED defer ( defer ) #IMPLIED > <!-- Style Sheets Module .........................................
+a_DTD_driver	REQUIRED	--> <!ENTITY % style.attlist "IGNORE" > <!ENTITY % xhtml-style.module "INCLUDE" > <![%xhtml-style.module;[ <!ENTITY % xhtml-style.mod PUBLIC "-//W3C//ELEMENTS XHTML Style Sheets 1.0//EN" "http://www.w3.org/MarkUp/DTD/xhtml-style-1.mod" > %xhtml-style.mod;]]> <!ATTLIST %style.qname; %XHTML.xmlns.attrib; %id.attrib; %title.attrib; %I18n.attrib; %Metainformation.attrib; href %URI.datatype; #IMPLIED xml:space ( preserve ) #FIXED 'preserve' type %ContentType.datatype; #REQUIRED media %MediaDesc.datatype; #IMPLIED > <!-- Image Module ...............................................
+a_DTD_driver	REQUIRED	--> <!ENTITY % area.attlist "IGNORE" > <!ENTITY % xhtml-csismap.module "INCLUDE" > <![%xhtml-csismap.module;[ <!ENTITY % xhtml-csismap.mod PUBLIC "-//W3C//ELEMENTS XHTML Client-side Image Maps 1.0//EN" "http://www.w3.org/MarkUp/DTD/xhtml-csismap-1.mod" > %xhtml-csismap.mod;]]> <!ATTLIST %area.qname; %Common.attrib; shape %Shape.datatype; 'rect' coords %Coords.datatype; #IMPLIED nohref ( nohref ) #IMPLIED alt %Text.datatype; #REQUIRED tabindex %Number.datatype; #IMPLIED accesskey %Character.datatype; #IMPLIED > <!-- Server-side Image Map Module ...............................
+a_DTD_driver	REQUIRED	--> <!ENTITY % param.attlist "IGNORE" > <!ENTITY % xhtml-param.module "INCLUDE" > <![%xhtml-param.module;[ <!ENTITY % xhtml-param.mod PUBLIC "-//W3C//ELEMENTS XHTML Param Element 1.0//EN" "http://www.w3.org/MarkUp/DTD/xhtml-param-1.mod" > %xhtml-param.mod;]]> <!ATTLIST %param.qname; %XHTML.xmlns.attrib; %id.attrib; %Metainformation.attrib; href %URI.datatype; #IMPLIED name CDATA #REQUIRED value CDATA #IMPLIED valuetype ( data | ref | object ) 'data' type %ContentType.datatype; #IMPLIED > <!-- Embedded Object Module .....................................

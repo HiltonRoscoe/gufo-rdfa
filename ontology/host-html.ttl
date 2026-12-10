@@ -1,0 +1,48 @@
+@prefix rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#> .
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# T5. HTML5, W3C Recommendation, 28 October 2014, is the edition
+# https://hiltonroscoe.com/ns/gufo/html# models. HTML+RDFa 1.1 Second Edition
+# requires that document to meet the mandatory HTML5 document requirements.
+# This module imports the elements module, which declares the HTML classes.
+# It does not import the empty HTML spine.
+# An HTML+RDFa document is an HTML document and a host document.
+# An RDFa attribute on that document is an HTML attribute and an RDFa attribute.
+# A core RDFa attribute stays in the spine and does not subclass html:Attribute.
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#host-html> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/rdfa#> ,
+                <https://hiltonroscoe.com/ns/gufo/html#elements> ;
+    dc:title "gUFO-RDFa HTML host"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "HTML+RDFa 1.1 Second Edition, 17 March 2015, narrowed onto HTML5, 28 October 2014."@en .
+
+skos:definition a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty .
+
+rdfa:HtmlRdfaDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:HtmlDocument , rdfa:HostDocument ;
+    rdfs:label "HTML+RDFa document"@en ;
+    skos:definition "A host document that is an HTML5 document and carries RDFa markup under HTML+RDFa 1.1."@en ;
+    cov:clauseNumber "h-document-conformance" ;
+    rdfs:comment "Object, then SubKind. Both parents are kinds of functional complex."@en .
+
+rdfa:HtmlHostElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:Element , rdfa:HostElement ;
+    rdfs:label "HTML host element"@en ;
+    skos:definition "An element of an HTML+RDFa document. It is an HTML element and a host element."@en ;
+    cov:clauseNumber "h-processing-rdfa-attributes" .
+
+rdfa:HtmlRdfaAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:Attribute , rdfa:RdfaAttribute ;
+    rdfs:label "HTML+RDFa attribute"@en ;
+    skos:definition "An RDFa attribute that inheres in an element of an HTML+RDFa document. It is an HTML attribute and an RDFa attribute."@en ;
+    cov:clauseNumber "h-extensions-to-the-html5-syntax" ;
+    rdfs:comment "Intrinsic mode, then SubKind. The HTML5 syntax extensions for RDFa attributes are this class, not a second attribute kind in the core role enumeration."@en .

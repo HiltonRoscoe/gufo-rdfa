@@ -1,0 +1,31 @@
+machine RdfaWalkM /* Abstract machine for the sequence step. Before the step the walk is visiting the current element. After the step the context has advanced. The RDF term the step would emit is not a variable. */
+
+sees RdfaWalkCtx
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+  offset /* Current offset into the host tree. Machine state. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_offset offset∈Offset
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ visiting
+  @init_offset offset ≔ inputStart
+  end
+
+  event walk /* The processor has moved from the current host element to the next context. */
+  any element
+  where
+  @grd_phase phase=visiting
+  @grd_offset offset=inputStart
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ advanced
+  @act_offset offset ≔ inputAdvanced
+  end
+
+end

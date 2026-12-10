@@ -1,0 +1,16 @@
+@prefix rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#host-xhtml-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/rdfa#host-xhtml> ;
+    dc:title "gUFO-RDFa XHTML host examples"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "One XHTML+RDFa document. It is not typed as an HTML5 document."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+rdfa:sampleXhtmlDocument a rdfa:XhtmlRdfaDocument ;
+    rdfs:label "sample XHTML+RDFa document"@en .

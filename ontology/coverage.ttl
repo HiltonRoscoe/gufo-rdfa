@@ -1,0 +1,675 @@
+@prefix rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#coverage> a owl:Ontology ;
+    dc:title "gUFO-RDFa clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+rdfa:Coverage-subtitle a cov:ClauseCoverage ;
+    cov:clauseNumber "subtitle" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage subtitle"@en .
+
+rdfa:Coverage-w3c-recommendation-17-march-2015 a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-recommendation-17-march-2015" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage w3c-recommendation-17-march-2015"@en .
+
+rdfa:Coverage-h-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "h-abstract" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage h-abstract"@en .
+
+rdfa:Coverage-h-sotd a cov:ClauseCoverage ;
+    cov:clauseNumber "h-sotd" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage h-sotd"@en .
+
+rdfa:Coverage-h-toc a cov:ClauseCoverage ;
+    cov:clauseNumber "h-toc" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage h-toc"@en .
+
+rdfa:Coverage-h-introduction a cov:ClauseCoverage ;
+    cov:clauseNumber "h-introduction" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaLanguage ;
+    rdfs:label "coverage h-introduction"@en .
+
+rdfa:Coverage-h-document-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "h-document-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:HostDocument ;
+    rdfs:label "coverage h-document-conformance"@en .
+
+rdfa:Coverage-h-rdfa-processor-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "h-rdfa-processor-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:ConformingProcessor ;
+    rdfs:label "coverage h-rdfa-processor-conformance"@en .
+
+rdfa:Coverage-h-user-agent-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "h-user-agent-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:ConformingProcessor ;
+    rdfs:label "coverage h-user-agent-conformance"@en .
+
+rdfa:Coverage-h-extensions-to-rdfa-core-1.1 a cov:ClauseCoverage ;
+    cov:clauseNumber "h-extensions-to-rdfa-core-1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaProcessing ;
+    rdfs:label "coverage h-extensions-to-rdfa-core-1.1"@en .
+
+rdfa:Coverage-h-additional-rules a cov:ClauseCoverage ;
+    cov:clauseNumber "h-additional-rules" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaProcessing ;
+    rdfs:label "coverage h-additional-rules"@en .
+
+rdfa:Coverage-h-modifying-the-input-document a cov:ClauseCoverage ;
+    cov:clauseNumber "h-modifying-the-input-document" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:HostDocument ;
+    rdfs:label "coverage h-modifying-the-input-document"@en .
+
+rdfa:Coverage-h-specifying-the-language-for-a-literal a cov:ClauseCoverage ;
+    cov:clauseNumber "h-specifying-the-language-for-a-literal" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:AttributeLexicalForm ;
+    rdfs:label "coverage h-specifying-the-language-for-a-literal"@en .
+
+rdfa:Coverage-h-invalid-xmlliteral-values a cov:ClauseCoverage ;
+    cov:clauseNumber "h-invalid-xmlliteral-values" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-invalid-xmlliteral-values"@en .
+
+rdfa:Coverage-h-implementing-property-copying a cov:ClauseCoverage ;
+    cov:clauseNumber "h-implementing-property-copying" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-implementing-property-copying"@en .
+
+rdfa:Coverage-h-extensions-to-the-html5-syntax a cov:ClauseCoverage ;
+    cov:clauseNumber "h-extensions-to-the-html5-syntax" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:HtmlRdfaAttribute ;
+    rdfs:label "coverage h-extensions-to-the-html5-syntax"@en .
+
+rdfa:Coverage-h-xmlns--prefixed-attributes a cov:ClauseCoverage ;
+    cov:clauseNumber "h-xmlns--prefixed-attributes" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:PrefixMapping ;
+    rdfs:label "coverage h-xmlns--prefixed-attributes"@en .
+
+rdfa:Coverage-h-conformance-criteria-for-xmlns--prefixed-attributes a cov:ClauseCoverage ;
+    cov:clauseNumber "h-conformance-criteria-for-xmlns--prefixed-attributes" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:PrefixMapping ;
+    rdfs:label "coverage h-conformance-criteria-for-xmlns--prefixed-attributes"@en .
+
+rdfa:Coverage-h-preserving-namespaces-via-coercion-to-infoset a cov:ClauseCoverage ;
+    cov:clauseNumber "h-preserving-namespaces-via-coercion-to-infoset" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:PrefixMapping ;
+    rdfs:label "coverage h-preserving-namespaces-via-coercion-to-infoset"@en .
+
+rdfa:Coverage-h-extracting-uri-mappings-from-infosets a cov:ClauseCoverage ;
+    cov:clauseNumber "h-extracting-uri-mappings-from-infosets" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:PrefixMapping ;
+    rdfs:label "coverage h-extracting-uri-mappings-from-infosets"@en .
+
+rdfa:Coverage-h-processing-rdfa-attributes a cov:ClauseCoverage ;
+    cov:clauseNumber "h-processing-rdfa-attributes" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaAttribute ;
+    rdfs:label "coverage h-processing-rdfa-attributes"@en .
+
+rdfa:Coverage-h-extracting-uri-mappings-via-dom-level-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "h-extracting-uri-mappings-via-dom-level-2" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:PrefixMapping ;
+    rdfs:label "coverage h-extracting-uri-mappings-via-dom-level-2"@en .
+
+rdfa:Coverage-h-processing-rdfa-attributes-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "h-processing-rdfa-attributes-1" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaAttribute ;
+    rdfs:label "coverage h-processing-rdfa-attributes-1"@en .
+
+rdfa:Coverage-h-history a cov:ClauseCoverage ;
+    cov:clauseNumber "h-history" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage h-history"@en .
+
+rdfa:Coverage-changes a cov:ClauseCoverage ;
+    cov:clauseNumber "changes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage changes"@en .
+
+rdfa:Coverage-h-acknowledgments a cov:ClauseCoverage ;
+    cov:clauseNumber "h-acknowledgments" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage h-acknowledgments"@en .
+
+rdfa:Coverage-h-normative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "h-normative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage h-normative-references"@en .
+
+rdfa:Coverage-h-informative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "h-informative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage h-informative-references"@en .
+
+rdfa:Coverage-how-to-read-this-document a cov:ClauseCoverage ;
+    cov:clauseNumber "how-to-read-this-document" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage how-to-read-this-document"@en .
+
+rdfa:Coverage-h-s_motivation a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_motivation" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaLanguage ;
+    rdfs:label "coverage h-s_motivation"@en .
+
+rdfa:Coverage-h-rdfa-attributes a cov:ClauseCoverage ;
+    cov:clauseNumber "h-rdfa-attributes" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaAttribute ;
+    rdfs:label "coverage h-rdfa-attributes"@en .
+
+rdfa:Coverage-h-examples a cov:ClauseCoverage ;
+    cov:clauseNumber "h-examples" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage h-examples"@en .
+
+rdfa:Coverage-h-statements a cov:ClauseCoverage ;
+    cov:clauseNumber "h-statements" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-statements"@en .
+
+rdfa:Coverage-h-triples a cov:ClauseCoverage ;
+    cov:clauseNumber "h-triples" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-triples"@en .
+
+rdfa:Coverage-h-t-iri-reference a cov:ClauseCoverage ;
+    cov:clauseNumber "h-t-iri-reference" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-t-iri-reference"@en .
+
+rdfa:Coverage-h-plain-literals a cov:ClauseCoverage ;
+    cov:clauseNumber "h-plain-literals" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-plain-literals"@en .
+
+rdfa:Coverage-h-typed-literals a cov:ClauseCoverage ;
+    cov:clauseNumber "h-typed-literals" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-typed-literals"@en .
+
+rdfa:Coverage-h-turtle a cov:ClauseCoverage ;
+    cov:clauseNumber "h-turtle" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-turtle"@en .
+
+rdfa:Coverage-h-graphs a cov:ClauseCoverage ;
+    cov:clauseNumber "h-graphs" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-graphs"@en .
+
+rdfa:Coverage-h-compact-uri-expressions a cov:ClauseCoverage ;
+    cov:clauseNumber "h-compact-uri-expressions" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:Curie ;
+    rdfs:label "coverage h-compact-uri-expressions"@en .
+
+rdfa:Coverage-h-markup-fragments-and-rdfa a cov:ClauseCoverage ;
+    cov:clauseNumber "h-markup-fragments-and-rdfa" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:HostElement ;
+    rdfs:label "coverage h-markup-fragments-and-rdfa"@en .
+
+rdfa:Coverage-h-a-description-of-rdfa-in-rdf-terms a cov:ClauseCoverage ;
+    cov:clauseNumber "h-a-description-of-rdfa-in-rdf-terms" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-a-description-of-rdfa-in-rdf-terms"@en .
+
+rdfa:Coverage-h-processorconf a cov:ClauseCoverage ;
+    cov:clauseNumber "h-processorconf" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:ConformingProcessor ;
+    rdfs:label "coverage h-processorconf"@en .
+
+rdfa:Coverage-h-hostlangconf a cov:ClauseCoverage ;
+    cov:clauseNumber "h-hostlangconf" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:HostLanguage ;
+    rdfs:label "coverage h-hostlangconf"@en .
+
+rdfa:Coverage-h-xmlrdfaconformance a cov:ClauseCoverage ;
+    cov:clauseNumber "h-xmlrdfaconformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:XmlRdfaDocument ;
+    rdfs:label "coverage h-xmlrdfaconformance"@en .
+
+rdfa:Coverage-h-s_syntax a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_syntax" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaAttribute ;
+    rdfs:label "coverage h-s_syntax"@en .
+
+rdfa:Coverage-h-attribute_roles a cov:ClauseCoverage ;
+    cov:clauseNumber "h-attribute_roles" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:AttributeRole ;
+    rdfs:label "coverage h-attribute_roles"@en .
+
+rdfa:Coverage-h-white_space a cov:ClauseCoverage ;
+    cov:clauseNumber "h-white_space" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:AttributeLexicalForm ;
+    rdfs:label "coverage h-white_space"@en .
+
+rdfa:Coverage-h-s_curies a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_curies" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:Curie ;
+    rdfs:label "coverage h-s_curies"@en .
+
+rdfa:Coverage-h-why-curies-and-not-qnames a cov:ClauseCoverage ;
+    cov:clauseNumber "h-why-curies-and-not-qnames" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:Curie ;
+    rdfs:label "coverage h-why-curies-and-not-qnames"@en .
+
+rdfa:Coverage-h-overview a cov:ClauseCoverage ;
+    cov:clauseNumber "h-overview" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-overview"@en .
+
+rdfa:Coverage-h-evaluation-context a cov:ClauseCoverage ;
+    cov:clauseNumber "h-evaluation-context" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:EvaluationContext ;
+    rdfs:label "coverage h-evaluation-context"@en .
+
+rdfa:Coverage-h-s_chaining a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_chaining" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:EvaluationContext ;
+    rdfs:label "coverage h-s_chaining"@en .
+
+rdfa:Coverage-h-s_curieprocessing a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_curieprocessing" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:Curie ;
+    rdfs:label "coverage h-s_curieprocessing"@en .
+
+rdfa:Coverage-h-scoping-of-prefix-mappings a cov:ClauseCoverage ;
+    cov:clauseNumber "h-scoping-of-prefix-mappings" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:PrefixMapping ;
+    rdfs:label "coverage h-scoping-of-prefix-mappings"@en .
+
+rdfa:Coverage-h-general-use-of-curies-in-attributes a cov:ClauseCoverage ;
+    cov:clauseNumber "h-general-use-of-curies-in-attributes" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:Curie ;
+    rdfs:label "coverage h-general-use-of-curies-in-attributes"@en .
+
+rdfa:Coverage-h-s_terms a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_terms" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:Term ;
+    rdfs:label "coverage h-s_terms"@en .
+
+rdfa:Coverage-h-use-of-curies-in-specific-attributes a cov:ClauseCoverage ;
+    cov:clauseNumber "h-use-of-curies-in-specific-attributes" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:Curie ;
+    rdfs:label "coverage h-use-of-curies-in-specific-attributes"@en .
+
+rdfa:Coverage-h-s_blanknodes a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_blanknodes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-s_blanknodes"@en .
+
+rdfa:Coverage-h-s_sequence a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_sequence" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:EvaluationContext ;
+    rdfs:label "coverage h-s_sequence"@en .
+
+rdfa:Coverage-h-processor-status a cov:ClauseCoverage ;
+    cov:clauseNumber "h-processor-status" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-processor-status"@en .
+
+rdfa:Coverage-h-accessing-the-processor-graph a cov:ClauseCoverage ;
+    cov:clauseNumber "h-accessing-the-processor-graph" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-accessing-the-processor-graph"@en .
+
+rdfa:Coverage-h-processor-graph-terms a cov:ClauseCoverage ;
+    cov:clauseNumber "h-processor-graph-terms" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-processor-graph-terms"@en .
+
+rdfa:Coverage-h-vocabulary-expansion a cov:ClauseCoverage ;
+    cov:clauseNumber "h-vocabulary-expansion" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-vocabulary-expansion"@en .
+
+rdfa:Coverage-h-the-current-document a cov:ClauseCoverage ;
+    cov:clauseNumber "h-the-current-document" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:HostDocument ;
+    rdfs:label "coverage h-the-current-document"@en .
+
+rdfa:Coverage-h-using-about a cov:ClauseCoverage ;
+    cov:clauseNumber "h-using-about" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaAttribute ;
+    rdfs:label "coverage h-using-about"@en .
+
+rdfa:Coverage-s_chaining_property_typeof a cov:ClauseCoverage ;
+    cov:clauseNumber "s_chaining_property_typeof" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaAttribute ;
+    rdfs:label "coverage s_chaining_property_typeof"@en .
+
+rdfa:Coverage-h-inheriting-subject-from-resource a cov:ClauseCoverage ;
+    cov:clauseNumber "h-inheriting-subject-from-resource" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaAttribute ;
+    rdfs:label "coverage h-inheriting-subject-from-resource"@en .
+
+rdfa:Coverage-h-inheriting-an-anonymous-subject a cov:ClauseCoverage ;
+    cov:clauseNumber "h-inheriting-an-anonymous-subject" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:HostElement ;
+    rdfs:label "coverage h-inheriting-an-anonymous-subject"@en .
+
+rdfa:Coverage-h-s_completing_incomplete_triples a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_completing_incomplete_triples" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:IncompleteTriple ;
+    rdfs:label "coverage h-s_completing_incomplete_triples"@en .
+
+rdfa:Coverage-h-language-tags a cov:ClauseCoverage ;
+    cov:clauseNumber "h-language-tags" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-language-tags"@en .
+
+rdfa:Coverage-h-typed-literals-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "h-typed-literals-1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-typed-literals-1"@en .
+
+rdfa:Coverage-h-s-xml-literals a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s-xml-literals" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-s-xml-literals"@en .
+
+rdfa:Coverage-h-using-resource-to-set-the-object a cov:ClauseCoverage ;
+    cov:clauseNumber "h-using-resource-to-set-the-object" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaAttribute ;
+    rdfs:label "coverage h-using-resource-to-set-the-object"@en .
+
+rdfa:Coverage-h-using-href-or-src-to-set-the-object a cov:ClauseCoverage ;
+    cov:clauseNumber "h-using-href-or-src-to-set-the-object" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaAttribute ;
+    rdfs:label "coverage h-using-href-or-src-to-set-the-object"@en .
+
+rdfa:Coverage-s_Incomplete_Triples a cov:ClauseCoverage ;
+    cov:clauseNumber "s_Incomplete_Triples" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:IncompleteTriple ;
+    rdfs:label "coverage s_Incomplete_Triples"@en .
+
+rdfa:Coverage-h-list-generation a cov:ClauseCoverage ;
+    cov:clauseNumber "h-list-generation" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:ListMapping ;
+    rdfs:label "coverage h-list-generation"@en .
+
+rdfa:Coverage-h-s_initialcontexts a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_initialcontexts" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:InitialContext ;
+    rdfs:label "coverage h-s_initialcontexts"@en .
+
+rdfa:Coverage-h-s_vocab_expansion_details a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_vocab_expansion_details" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-s_vocab_expansion_details"@en .
+
+rdfa:Coverage-h-s_vocab_entailment a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_vocab_entailment" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-s_vocab_entailment"@en .
+
+rdfa:Coverage-h-s_expansion_control a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_expansion_control" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaProcessor ;
+    rdfs:label "coverage h-s_expansion_control"@en .
+
+rdfa:Coverage-h-s_vocab_guidelines a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_vocab_guidelines" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:VocabularyMapping ;
+    rdfs:label "coverage h-s_vocab_guidelines"@en .
+
+rdfa:Coverage-h-xml-schema-definition a cov:ClauseCoverage ;
+    cov:clauseNumber "h-xml-schema-definition" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This appendix is a schema, DTD, or catalog serialization of the metainformation attribute collection. The collection is rdfa:RdfaAttribute. The serialization is not a second model of the language." ;
+    rdfs:label "coverage h-xml-schema-definition"@en .
+
+rdfa:Coverage-h-xml-dtd-definition a cov:ClauseCoverage ;
+    cov:clauseNumber "h-xml-dtd-definition" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This appendix is a schema, DTD, or catalog serialization of the metainformation attribute collection. The collection is rdfa:RdfaAttribute. The serialization is not a second model of the language." ;
+    rdfs:label "coverage h-xml-dtd-definition"@en .
+
+rdfa:Coverage-h-term-prefix-definitions-vocabulary a cov:ClauseCoverage ;
+    cov:clauseNumber "h-term-prefix-definitions-vocabulary" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:InitialContext ;
+    rdfs:label "coverage h-term-prefix-definitions-vocabulary"@en .
+
+rdfa:Coverage-h-processor-graph-reporting a cov:ClauseCoverage ;
+    cov:clauseNumber "h-processor-graph-reporting" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-processor-graph-reporting"@en .
+
+rdfa:Coverage-h-vocabulary-relationship a cov:ClauseCoverage ;
+    cov:clauseNumber "h-vocabulary-relationship" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section's product is an RDF graph, triple, blank node, literal, or datatype. Those classes belong to https://hiltonroscoe.com/ns/gufo/swstack#. This module does not import that ontology and does not declare those classes. The walk that reaches the product is rdfa:RdfaProcessing." ;
+    rdfs:label "coverage h-vocabulary-relationship"@en .
+
+rdfa:Coverage-h-major-differences-since-the-last-published-recommentation a cov:ClauseCoverage ;
+    cov:clauseNumber "h-major-differences-since-the-last-published-recommentation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage h-major-differences-since-the-last-published-recommentation"@en .
+
+rdfa:Coverage-h-major-differences-with-rdfa-syntax-1.0 a cov:ClauseCoverage ;
+    cov:clauseNumber "h-major-differences-with-rdfa-syntax-1.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaAttribute ;
+    rdfs:label "coverage h-major-differences-with-rdfa-syntax-1.0"@en .
+
+rdfa:Coverage-h-a_acks a cov:ClauseCoverage ;
+    cov:clauseNumber "h-a_acks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage h-a_acks"@en .
+
+rdfa:Coverage-h-vocab-typeof-and-property a cov:ClauseCoverage ;
+    cov:clauseNumber "h-vocab-typeof-and-property" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaLiteDocument ;
+    rdfs:label "coverage h-vocab-typeof-and-property"@en .
+
+rdfa:Coverage-h-resource a cov:ClauseCoverage ;
+    cov:clauseNumber "h-resource" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaAttribute ;
+    rdfs:label "coverage h-resource"@en .
+
+rdfa:Coverage-h-prefix a cov:ClauseCoverage ;
+    cov:clauseNumber "h-prefix" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:PrefixMapping ;
+    rdfs:label "coverage h-prefix"@en .
+
+rdfa:Coverage-h-s_intro a cov:ClauseCoverage ;
+    cov:clauseNumber "h-s_intro" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaLanguage ;
+    rdfs:label "coverage h-s_intro"@en .
+
+rdfa:Coverage-docconf a cov:ClauseCoverage ;
+    cov:clauseNumber "docconf" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:XhtmlRdfaDocument ;
+    rdfs:label "coverage docconf"@en .
+
+rdfa:Coverage-uaconf a cov:ClauseCoverage ;
+    cov:clauseNumber "uaconf" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:ConformingProcessor ;
+    rdfs:label "coverage uaconf"@en .
+
+rdfa:Coverage-s_xhtmlRules a cov:ClauseCoverage ;
+    cov:clauseNumber "s_xhtmlRules" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:XhtmlRdfaDocument ;
+    rdfs:label "coverage s_xhtmlRules"@en .
+
+rdfa:Coverage-s_xhtmlrdfa a cov:ClauseCoverage ;
+    cov:clauseNumber "s_xhtmlrdfa" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:XhtmlRdfaDocument ;
+    rdfs:label "coverage s_xhtmlrdfa"@en .
+
+rdfa:Coverage-col_Metainformation a cov:ClauseCoverage ;
+    cov:clauseNumber "col_Metainformation" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:RdfaAttribute ;
+    rdfs:label "coverage col_Metainformation"@en .
+
+rdfa:Coverage-initialContext a cov:ClauseCoverage ;
+    cov:clauseNumber "initialContext" ;
+    cov:status "encoded" ;
+    cov:addressedBy rdfa:InitialContext ;
+    rdfs:label "coverage initialContext"@en .
+
+rdfa:Coverage-a_Schema_xhtml_metaAttributes_module a cov:ClauseCoverage ;
+    cov:clauseNumber "a_Schema_xhtml_metaAttributes_module" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This appendix is a schema, DTD, or catalog serialization of the metainformation attribute collection. The collection is rdfa:RdfaAttribute. The serialization is not a second model of the language." ;
+    rdfs:label "coverage a_Schema_xhtml_metaAttributes_module"@en .
+
+rdfa:Coverage-a_Schema_content_model a cov:ClauseCoverage ;
+    cov:clauseNumber "a_Schema_content_model" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This appendix is a schema, DTD, or catalog serialization of the metainformation attribute collection. The collection is rdfa:RdfaAttribute. The serialization is not a second model of the language." ;
+    rdfs:label "coverage a_Schema_content_model"@en .
+
+rdfa:Coverage-a_Schema_modules a cov:ClauseCoverage ;
+    cov:clauseNumber "a_Schema_modules" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This appendix is a schema, DTD, or catalog serialization of the metainformation attribute collection. The collection is rdfa:RdfaAttribute. The serialization is not a second model of the language." ;
+    rdfs:label "coverage a_Schema_modules"@en .
+
+rdfa:Coverage-a_Schema_driver a cov:ClauseCoverage ;
+    cov:clauseNumber "a_Schema_driver" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This appendix is a schema, DTD, or catalog serialization of the metainformation attribute collection. The collection is rdfa:RdfaAttribute. The serialization is not a second model of the language." ;
+    rdfs:label "coverage a_Schema_driver"@en .
+
+rdfa:Coverage-a_DTD_xhtml_metaAttributes_module a cov:ClauseCoverage ;
+    cov:clauseNumber "a_DTD_xhtml_metaAttributes_module" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This appendix is a schema, DTD, or catalog serialization of the metainformation attribute collection. The collection is rdfa:RdfaAttribute. The serialization is not a second model of the language." ;
+    rdfs:label "coverage a_DTD_xhtml_metaAttributes_module"@en .
+
+rdfa:Coverage-a_DTD_content_model a cov:ClauseCoverage ;
+    cov:clauseNumber "a_DTD_content_model" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This appendix is a schema, DTD, or catalog serialization of the metainformation attribute collection. The collection is rdfa:RdfaAttribute. The serialization is not a second model of the language." ;
+    rdfs:label "coverage a_DTD_content_model"@en .
+
+rdfa:Coverage-a_DTD_driver a cov:ClauseCoverage ;
+    cov:clauseNumber "a_DTD_driver" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This appendix is a schema, DTD, or catalog serialization of the metainformation attribute collection. The collection is rdfa:RdfaAttribute. The serialization is not a second model of the language." ;
+    rdfs:label "coverage a_DTD_driver"@en .
+
+rdfa:Coverage-a_xhtml11_catalog a cov:ClauseCoverage ;
+    cov:clauseNumber "a_xhtml11_catalog" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This appendix is a schema, DTD, or catalog serialization of the metainformation attribute collection. The collection is rdfa:RdfaAttribute. The serialization is not a second model of the language." ;
+    rdfs:label "coverage a_xhtml11_catalog"@en .
+
+rdfa:Coverage-a_deployment a cov:ClauseCoverage ;
+    cov:clauseNumber "a_deployment" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage a_deployment"@en .
+
+rdfa:Coverage-a_history a cov:ClauseCoverage ;
+    cov:clauseNumber "a_history" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage a_history"@en .
+
+rdfa:Coverage-a_acks a cov:ClauseCoverage ;
+    cov:clauseNumber "a_acks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is publication front matter, a history note, an acknowledgment, or a bibliography entry. The publication is rdfa:RdfaRecommendation. The prose does not add a language construct." ;
+    rdfs:label "coverage a_acks"@en .

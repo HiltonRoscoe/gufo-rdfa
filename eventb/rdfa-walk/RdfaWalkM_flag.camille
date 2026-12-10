@@ -1,0 +1,39 @@
+machine RdfaWalkM_flag /* Superposition. advancedFlag records that the walk has left the current element. */
+
+refines RdfaWalkM
+
+sees RdfaWalkCtx
+
+variables
+  phase /* Retained from RdfaWalkM. */
+  offset /* Retained from RdfaWalkM. */
+  advancedFlag /* Machine view of the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_offset offset∈Offset
+  @typing_flag advancedFlag∈BOOL
+  @glue phase=advanced ⇔ advancedFlag=TRUE /* Gluing invariant. advanced is exactly a completed step. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ visiting
+  @init_offset offset ≔ inputStart
+  @init_flag advancedFlag ≔ FALSE
+  end
+
+  event walk /* Same guards as the abstract event. Sets the flag as the phase and the offset change. */
+  refines walk
+  any element
+  where
+  @grd_phase phase=visiting
+  @grd_offset offset=inputStart
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ advanced
+  @act_offset offset ≔ inputAdvanced
+  @act_flag advancedFlag ≔ TRUE
+  end
+
+end

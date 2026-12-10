@@ -1,0 +1,55 @@
+@prefix rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/rdfa#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-RDFa spine examples"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Examples of the spine. Not a second model of the language."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+rdfa:rdfaCoreRecommendation a rdfa:RdfaRecommendation ;
+    markup:defines rdfa:rdfaCoreLanguage ;
+    rdfs:label "RDFa Core 1.1 Third Edition"@en .
+
+rdfa:rdfaCoreLanguage a rdfa:RdfaLanguage ;
+    rdfs:label "RDFa Core 1.1"@en .
+
+rdfa:sampleDocument a rdfa:HostDocument ;
+    rdfs:label "sample host document"@en .
+
+rdfa:sampleLite a rdfa:RdfaLiteDocument ;
+    rdfs:label "sample Lite document"@en .
+
+rdfa:sampleElement a rdfa:HostElement ;
+    rdfs:label "sample host element"@en .
+
+rdfa:sampleAbout a rdfa:RdfaAttribute ;
+    rdfa:hasRole rdfa:about ;
+    rdfa:inheresInHost rdfa:sampleElement ;
+    rdfs:label "sample about attribute"@en .
+
+rdfa:sampleLexical a rdfa:AttributeLexicalForm ;
+    rdfa:inheresInAttribute rdfa:sampleAbout ;
+    rdfa:lexicalValue "https://example.org/subject" ;
+    rdfs:label "sample lexical form"@en .
+
+rdfa:sampleCurie a rdfa:Curie ;
+    rdfs:label "sample CURIE"@en .
+
+rdfa:sampleSafeCurie a rdfa:SafeCurie ;
+    rdfs:label "sample safe CURIE"@en .
+
+rdfa:sampleTerm a rdfa:Term ;
+    rdfs:label "sample term"@en .
+
+rdfa:sampleProcessor a rdfa:ConformingProcessor ;
+    rdfs:label "sample conforming processor"@en .
+
+rdfa:sampleInitial a rdfa:InitialContext ;
+    rdfs:label "sample initial context"@en .
