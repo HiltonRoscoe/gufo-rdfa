@@ -1,0 +1,44 @@
+@prefix rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#> .
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# The only module that states markup:alignsWith.
+# It does not redeclare that property. It imports gUFO and markup only.
+# It does not import XML, Namespaces in XML, or HTML.
+#
+# False owner axiom, XML: an element of XML 1.0 Fifth Edition (26 November 2008)
+# matches that edition's element production. RDFa Core cites XML 1.0 Fourth
+# Edition (16 August 2006). A host element is not a subclass of that element.
+# False owner axiom, Namespaces: a QName is a prefixed or unprefixed name whose
+# local part is an NCName. A safe CURIE is a CURIE written in brackets, and
+# that string is not a QName. Some ordinary CURIEs are also QNames, so this
+# module does not disjoint CURIE from QName.
+# False owner axiom, HTML: an HTML element is an element of an HTML5 document
+# of 28 October 2014. A host element of a non-HTML host is not that element.
+# The HTML+RDFa narrowing is a subclass in host-html.ttl, not an alignment.
+# False owner axiom, XHTML+RDFa: the document satisfies the XHTML modularization
+# schema. An XHTML-syntax HTML5 document is a different document.
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#alignment> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-RDFa alignment"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Related, different identity. markup:alignsWith does not copy axioms and is not rdfs:subClassOf."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+xml1:Element a owl:NamedIndividual .
+xmlns:QName a owl:NamedIndividual .
+html:Element a owl:NamedIndividual .
+html:XhtmlSyntaxDocument a owl:NamedIndividual .
+
+rdfa:HostElement markup:alignsWith xml1:Element .
+rdfa:HostElement markup:alignsWith html:Element .
+rdfa:Curie markup:alignsWith xmlns:QName .
+rdfa:XhtmlRdfaDocument markup:alignsWith html:XhtmlSyntaxDocument .

@@ -1,0 +1,18 @@
+context RdfaWalkCtx /* Carriers for the sequence step. Phase and offset are machine state. The element set does not redeclare rdfa:HostElement. */
+
+sets
+  Element /* Individuals of rdfa:HostElement. Not a second element class. */
+  Phase /* visiting or advanced. */
+  Offset /* inputStart or inputAdvanced. Not an integer and not a DOM position. */
+
+constants
+  visiting
+  advanced
+  inputStart
+  inputAdvanced
+
+axioms
+  @phases partition(Phase,{visiting},{advanced}) /* The phases are distinct and exhaust Phase. */
+  @offsets partition(Offset,{inputStart},{inputAdvanced}) /* The offsets are distinct and exhaust Offset. */
+
+end

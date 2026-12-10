@@ -1,0 +1,123 @@
+@prefix rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#> .
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/rdfa#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-RDFa competency questions"@en ;
+    rdfs:comment "Imports, the sample recommendation, the closed attribute role, the HTML narrowing, and the alignments. Negatives are asserted disjointness or an inconsistency probe."@en .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/rdfa#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/rdfa#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#cq-defines> a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { rdfa:rdfaCoreRecommendation markup:defines rdfa:rdfaCoreLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#cq-role> a cq:Question ;
+    cq:id "about-attribute-has-role" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#>
+        ASK { rdfa:sampleAbout rdfa:hasRole rdfa:about }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#cq-html-subclass> a cq:Question ;
+    cq:id "html-rdfa-document-subclasses-html" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#>
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { rdfa:HtmlRdfaDocument rdfs:subClassOf html:HtmlDocument }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#cq-curie-aligns> a cq:Question ;
+    cq:id "curie-aligns-qname" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#>
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { rdfa:Curie markup:alignsWith xmlns:QName }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#cq-xhtml-aligns> a cq:Question ;
+    cq:id "xhtml-rdfa-aligns-xhtml-syntax" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#>
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { rdfa:XhtmlRdfaDocument markup:alignsWith html:XhtmlSyntaxDocument }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#cq-disjoint-curie-term> a cq:Question ;
+    cq:id "curie-disjoint-term" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left rdfa:Curie ;
+    cq:right rdfa:Term .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#cq-disjoint-element-attribute> a cq:Question ;
+    cq:id "host-element-disjoint-attribute" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left rdfa:HostElement ;
+    cq:right rdfa:RdfaAttribute .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#cq-disjoint-processing> a cq:Question ;
+    cq:id "processing-disjoint-processor" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left rdfa:RdfaProcessing ;
+    cq:right rdfa:RdfaProcessor .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#cq-curie-term-probe> a cq:Question ;
+    cq:id "curie-cannot-be-term" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/rdfa#curie-term-probe> a owl:Ontology .
+        rdfa:probeCurieTerm a rdfa:Curie, rdfa:Term .
+        """ .

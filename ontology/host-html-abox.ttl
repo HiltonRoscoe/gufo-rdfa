@@ -1,0 +1,26 @@
+@prefix rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#> .
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#host-html-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/rdfa#host-html> ;
+    dc:title "gUFO-RDFa HTML host examples"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "One HTML+RDFa document, element, and attribute. The attribute inheres in the element both as a host element and as an HTML element."@en .
+
+dcterms:license a owl:AnnotationProperty .
+
+rdfa:sampleHtmlDocument a rdfa:HtmlRdfaDocument ;
+    rdfs:label "sample HTML+RDFa document"@en .
+
+rdfa:sampleHtmlElement a rdfa:HtmlHostElement ;
+    rdfs:label "sample HTML host element"@en .
+
+rdfa:sampleVocab a rdfa:HtmlRdfaAttribute ;
+    rdfa:hasRole rdfa:vocab ;
+    rdfa:inheresInHost rdfa:sampleHtmlElement ;
+    html:inheresInElement rdfa:sampleHtmlElement ;
+    rdfs:label "sample vocab attribute"@en .

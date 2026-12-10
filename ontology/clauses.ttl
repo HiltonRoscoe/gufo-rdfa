@@ -1,0 +1,1093 @@
+@prefix rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#clauses> a owl:Ontology ;
+    dc:title "gUFO-RDFa clause manifest"@en ;
+    rdfs:comment "Section ids from the four pinned 17 March 2015 recommendations. A repeated id across those files is one clause. Parents are not registry entries. Not part of the reasoned ontology."@en .
+
+rdfa:Clause-title a cov:Clause ;
+    cov:clauseNumber "title" ;
+    cov:clauseTitle "HTML+RDFa 1.1 - Second Edition" ;
+    cov:isLeaf false ;
+    cov:isNormative false .
+
+rdfa:Clause-subtitle a cov:Clause ;
+    cov:clauseNumber "subtitle" ;
+    cov:clauseTitle "Support for RDFa in HTML4 and HTML5" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-w3c-recommendation-17-march-2015 a cov:Clause ;
+    cov:clauseNumber "w3c-recommendation-17-march-2015" ;
+    cov:clauseTitle "W3C  Recommendation  17 March 2015" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-abstract a cov:Clause ;
+    cov:clauseNumber "h-abstract" ;
+    cov:clauseTitle "Abstract" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-sotd a cov:Clause ;
+    cov:clauseNumber "h-sotd" ;
+    cov:clauseTitle "Status of This Document" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-toc a cov:Clause ;
+    cov:clauseNumber "h-toc" ;
+    cov:clauseTitle "Table of Contents" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-introduction a cov:Clause ;
+    cov:clauseNumber "h-introduction" ;
+    cov:clauseTitle "1.  Introduction" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-conformance a cov:Clause ;
+    cov:clauseNumber "h-conformance" ;
+    cov:clauseTitle "2.  Conformance" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-h-document-conformance a cov:Clause ;
+    cov:clauseNumber "h-document-conformance" ;
+    cov:clauseTitle "2.1  Document Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-conformance ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-rdfa-processor-conformance a cov:Clause ;
+    cov:clauseNumber "h-rdfa-processor-conformance" ;
+    cov:clauseTitle "2.2  RDFa Processor Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-conformance ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-user-agent-conformance a cov:Clause ;
+    cov:clauseNumber "h-user-agent-conformance" ;
+    cov:clauseTitle "2.3  User Agent Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-conformance ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-extensions-to-rdfa-core-1.1 a cov:Clause ;
+    cov:clauseNumber "h-extensions-to-rdfa-core-1.1" ;
+    cov:clauseTitle "3.  Extensions to RDFa Core 1.1" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-additional-rules a cov:Clause ;
+    cov:clauseNumber "h-additional-rules" ;
+    cov:clauseTitle "3.1  Additional RDFa Processing Rules" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-extensions-to-rdfa-core-1.1 ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-modifying-the-input-document a cov:Clause ;
+    cov:clauseNumber "h-modifying-the-input-document" ;
+    cov:clauseTitle "3.2  Modifying the Input Document" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-extensions-to-rdfa-core-1.1 ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-specifying-the-language-for-a-literal a cov:Clause ;
+    cov:clauseNumber "h-specifying-the-language-for-a-literal" ;
+    cov:clauseTitle "3.3  Specifying the Language for a Literal" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-extensions-to-rdfa-core-1.1 ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-invalid-xmlliteral-values a cov:Clause ;
+    cov:clauseNumber "h-invalid-xmlliteral-values" ;
+    cov:clauseTitle "3.4  Invalid XMLLiteral Values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-extensions-to-rdfa-core-1.1 ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-property-copying a cov:Clause ;
+    cov:clauseNumber "h-property-copying" ;
+    cov:clauseTitle "3.5  Property Copying" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-extensions-to-rdfa-core-1.1 .
+
+rdfa:Clause-h-implementing-property-copying a cov:Clause ;
+    cov:clauseNumber "h-implementing-property-copying" ;
+    cov:clauseTitle "3.5.1  Implementing Property Copying" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-property-copying ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-extensions-to-the-html5-syntax a cov:Clause ;
+    cov:clauseNumber "h-extensions-to-the-html5-syntax" ;
+    cov:clauseTitle "4.  Extensions to the HTML5 Syntax" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P4" .
+
+rdfa:Clause-h-backwards-compatibility a cov:Clause ;
+    cov:clauseNumber "h-backwards-compatibility" ;
+    cov:clauseTitle "5.  Backwards Compatibility" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-h-xmlns--prefixed-attributes a cov:Clause ;
+    cov:clauseNumber "h-xmlns--prefixed-attributes" ;
+    cov:clauseTitle "5.1   @xmlns: -Prefixed Attributes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-backwards-compatibility ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-conformance-criteria-for-xmlns--prefixed-attributes a cov:Clause ;
+    cov:clauseNumber "h-conformance-criteria-for-xmlns--prefixed-attributes" ;
+    cov:clauseTitle "5.2  Conformance Criteria for  @xmlns: -Prefixed Attributes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-backwards-compatibility ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-preserving-namespaces-via-coercion-to-infoset a cov:Clause ;
+    cov:clauseNumber "h-preserving-namespaces-via-coercion-to-infoset" ;
+    cov:clauseTitle "5.3  Preserving Namespaces via Coercion to Infoset" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-backwards-compatibility ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-infoset-based-processors a cov:Clause ;
+    cov:clauseNumber "h-infoset-based-processors" ;
+    cov:clauseTitle "5.4  Infoset-based Processors" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-backwards-compatibility .
+
+rdfa:Clause-h-extracting-uri-mappings-from-infosets a cov:Clause ;
+    cov:clauseNumber "h-extracting-uri-mappings-from-infosets" ;
+    cov:clauseTitle "5.4.1  Extracting URI Mappings from Infosets" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-infoset-based-processors ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-processing-rdfa-attributes a cov:Clause ;
+    cov:clauseNumber "h-processing-rdfa-attributes" ;
+    cov:clauseTitle "5.4.2  Processing RDFa Attributes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-infoset-based-processors ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-dom-level-1-and-level-2-based-processors a cov:Clause ;
+    cov:clauseNumber "h-dom-level-1-and-level-2-based-processors" ;
+    cov:clauseTitle "5.5  DOM Level 1 and Level 2-based Processors" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-backwards-compatibility .
+
+rdfa:Clause-h-extracting-uri-mappings-via-dom-level-2 a cov:Clause ;
+    cov:clauseNumber "h-extracting-uri-mappings-via-dom-level-2" ;
+    cov:clauseTitle "5.5.1  Extracting URI Mappings via DOM Level 2" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-dom-level-1-and-level-2-based-processors ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-processing-rdfa-attributes-1 a cov:Clause ;
+    cov:clauseNumber "h-processing-rdfa-attributes-1" ;
+    cov:clauseTitle "5.5.2  Processing RDFa Attributes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-dom-level-1-and-level-2-based-processors ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-about-this-document a cov:Clause ;
+    cov:clauseNumber "h-about-this-document" ;
+    cov:clauseTitle "A.  About this Document" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-h-history a cov:Clause ;
+    cov:clauseNumber "h-history" ;
+    cov:clauseTitle "A.1  History" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-about-this-document ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-changes a cov:Clause ;
+    cov:clauseNumber "changes" ;
+    cov:clauseTitle "A.2  Change History Since the Last Published Recommendation" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-about-this-document ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-acknowledgments a cov:Clause ;
+    cov:clauseNumber "h-acknowledgments" ;
+    cov:clauseTitle "A.3  Acknowledgments" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-about-this-document ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-references a cov:Clause ;
+    cov:clauseNumber "h-references" ;
+    cov:clauseTitle "B.  References" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-h-normative-references a cov:Clause ;
+    cov:clauseNumber "h-normative-references" ;
+    cov:clauseTitle "B.1  Normative references" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-references ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-informative-references a cov:Clause ;
+    cov:clauseNumber "h-informative-references" ;
+    cov:clauseTitle "B.2  Informative references" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-references ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-how-to-read-this-document a cov:Clause ;
+    cov:clauseNumber "how-to-read-this-document" ;
+    cov:clauseTitle "How to Read this Document" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-abstract ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-s_motivation a cov:Clause ;
+    cov:clauseNumber "h-s_motivation" ;
+    cov:clauseTitle "1.  Motivation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-s_syntax_overview a cov:Clause ;
+    cov:clauseNumber "h-s_syntax_overview" ;
+    cov:clauseTitle "2.  Syntax Overview" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-h-rdfa-attributes a cov:Clause ;
+    cov:clauseNumber "h-rdfa-attributes" ;
+    cov:clauseTitle "2.1  The RDFa Attributes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_syntax_overview ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-examples a cov:Clause ;
+    cov:clauseNumber "h-examples" ;
+    cov:clauseTitle "2.2  Examples" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-s_syntax_overview ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-s_rdfterminology a cov:Clause ;
+    cov:clauseNumber "h-s_rdfterminology" ;
+    cov:clauseTitle "3.  RDF Terminology" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-h-statements a cov:Clause ;
+    cov:clauseNumber "h-statements" ;
+    cov:clauseTitle "3.1  Statements" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_rdfterminology ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-triples a cov:Clause ;
+    cov:clauseNumber "h-triples" ;
+    cov:clauseTitle "3.2  Triples" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_rdfterminology ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-t-iri-reference a cov:Clause ;
+    cov:clauseNumber "h-t-iri-reference" ;
+    cov:clauseTitle "3.3  IRI References" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_rdfterminology ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-plain-literals a cov:Clause ;
+    cov:clauseNumber "h-plain-literals" ;
+    cov:clauseTitle "3.4  Plain Literals" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_rdfterminology ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-typed-literals a cov:Clause ;
+    cov:clauseNumber "h-typed-literals" ;
+    cov:clauseTitle "3.5  Typed Literals" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_rdfterminology ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-turtle a cov:Clause ;
+    cov:clauseNumber "h-turtle" ;
+    cov:clauseTitle "3.6  Turtle" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_rdfterminology ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-graphs a cov:Clause ;
+    cov:clauseNumber "h-graphs" ;
+    cov:clauseTitle "3.7  Graphs" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_rdfterminology ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-compact-uri-expressions a cov:Clause ;
+    cov:clauseNumber "h-compact-uri-expressions" ;
+    cov:clauseTitle "3.8  Compact URI Expressions" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_rdfterminology ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-markup-fragments-and-rdfa a cov:Clause ;
+    cov:clauseNumber "h-markup-fragments-and-rdfa" ;
+    cov:clauseTitle "3.9  Markup Fragments and RDFa" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_rdfterminology ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-a-description-of-rdfa-in-rdf-terms a cov:Clause ;
+    cov:clauseNumber "h-a-description-of-rdfa-in-rdf-terms" ;
+    cov:clauseTitle "3.10  A Description of RDFa in RDF Terms" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_rdfterminology ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-processorconf a cov:Clause ;
+    cov:clauseNumber "h-processorconf" ;
+    cov:clauseTitle "4.1  RDFa Processor Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-conformance ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-hostlangconf a cov:Clause ;
+    cov:clauseNumber "h-hostlangconf" ;
+    cov:clauseTitle "4.2  RDFa Host Language Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-conformance ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-xmlrdfaconformance a cov:Clause ;
+    cov:clauseNumber "h-xmlrdfaconformance" ;
+    cov:clauseTitle "4.3  XML+RDFa Document Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-conformance ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-s_syntax a cov:Clause ;
+    cov:clauseNumber "h-s_syntax" ;
+    cov:clauseTitle "5.  Attributes and Syntax" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-attribute_roles a cov:Clause ;
+    cov:clauseNumber "h-attribute_roles" ;
+    cov:clauseTitle "5.1  Roles of attributes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_syntax ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-white_space a cov:Clause ;
+    cov:clauseNumber "h-white_space" ;
+    cov:clauseTitle "5.2  White space within attribute values" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_syntax ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-s_curies a cov:Clause ;
+    cov:clauseNumber "h-s_curies" ;
+    cov:clauseTitle "6.  CURIE Syntax Definition" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-why-curies-and-not-qnames a cov:Clause ;
+    cov:clauseNumber "h-why-curies-and-not-qnames" ;
+    cov:clauseTitle "6.1  Why CURIEs and not QNames?" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_curies ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-s_model a cov:Clause ;
+    cov:clauseNumber "h-s_model" ;
+    cov:clauseTitle "7.  Processing Model" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-h-overview a cov:Clause ;
+    cov:clauseNumber "h-overview" ;
+    cov:clauseTitle "7.1  Overview" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_model ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-evaluation-context a cov:Clause ;
+    cov:clauseNumber "h-evaluation-context" ;
+    cov:clauseTitle "7.2  Evaluation Context" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_model ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-s_chaining a cov:Clause ;
+    cov:clauseNumber "h-s_chaining" ;
+    cov:clauseTitle "7.3  Chaining" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_model ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-s_curieprocessing a cov:Clause ;
+    cov:clauseNumber "h-s_curieprocessing" ;
+    cov:clauseTitle "7.4  CURIE and IRI Processing" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_model ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-scoping-of-prefix-mappings a cov:Clause ;
+    cov:clauseNumber "h-scoping-of-prefix-mappings" ;
+    cov:clauseTitle "7.4.1  Scoping of Prefix Mappings" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_curieprocessing ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-general-use-of-curies-in-attributes a cov:Clause ;
+    cov:clauseNumber "h-general-use-of-curies-in-attributes" ;
+    cov:clauseTitle "7.4.2  General Use of CURIEs in Attributes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_curieprocessing ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-s_terms a cov:Clause ;
+    cov:clauseNumber "h-s_terms" ;
+    cov:clauseTitle "7.4.3  General Use of Terms in Attributes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_curieprocessing ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-use-of-curies-in-specific-attributes a cov:Clause ;
+    cov:clauseNumber "h-use-of-curies-in-specific-attributes" ;
+    cov:clauseTitle "7.4.4  Use of CURIEs in Specific Attributes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_curieprocessing ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-s_blanknodes a cov:Clause ;
+    cov:clauseNumber "h-s_blanknodes" ;
+    cov:clauseTitle "7.4.5  Referencing Blank Nodes" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_curieprocessing ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-s_sequence a cov:Clause ;
+    cov:clauseNumber "h-s_sequence" ;
+    cov:clauseTitle "7.5  Sequence" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_model ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-processor-status a cov:Clause ;
+    cov:clauseNumber "h-processor-status" ;
+    cov:clauseTitle "7.6  Processor Status" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_model ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-accessing-the-processor-graph a cov:Clause ;
+    cov:clauseNumber "h-accessing-the-processor-graph" ;
+    cov:clauseTitle "7.6.1  Accessing the Processor Graph" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-processor-status ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-processor-graph-terms a cov:Clause ;
+    cov:clauseNumber "h-processor-graph-terms" ;
+    cov:clauseTitle "7.6.2  Processor Graph Terms" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-processor-status ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-vocabulary-expansion a cov:Clause ;
+    cov:clauseNumber "h-vocabulary-expansion" ;
+    cov:clauseTitle "7.7  Vocabulary Expansion" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_model ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-s_rdfaindetail a cov:Clause ;
+    cov:clauseNumber "h-s_rdfaindetail" ;
+    cov:clauseTitle "8.  RDFa Processing in detail" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-h-changing-the-evaluation-context a cov:Clause ;
+    cov:clauseNumber "h-changing-the-evaluation-context" ;
+    cov:clauseTitle "8.1  Changing the Evaluation Context" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-s_rdfaindetail .
+
+rdfa:Clause-h-setting-the-current-subject a cov:Clause ;
+    cov:clauseNumber "h-setting-the-current-subject" ;
+    cov:clauseTitle "8.1.1  Setting the current subject" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-changing-the-evaluation-context .
+
+rdfa:Clause-h-the-current-document a cov:Clause ;
+    cov:clauseNumber "h-the-current-document" ;
+    cov:clauseTitle "8.1.1.1  The current document" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-setting-the-current-subject ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-using-about a cov:Clause ;
+    cov:clauseNumber "h-using-about" ;
+    cov:clauseTitle "8.1.1.2  Using  @about" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-setting-the-current-subject ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-typing-resources-with-typeof a cov:Clause ;
+    cov:clauseNumber "h-typing-resources-with-typeof" ;
+    cov:clauseTitle "8.1.1.3  Typing resources with  @typeof" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-setting-the-current-subject .
+
+rdfa:Clause-s_chaining_property_typeof a cov:Clause ;
+    cov:clauseNumber "s_chaining_property_typeof" ;
+    cov:clauseTitle "8.1.1.3.1  Chaining with  @property  and  @typeof" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-typing-resources-with-typeof ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-determining-the-subject-with-neither-about-nor-typeof a cov:Clause ;
+    cov:clauseNumber "h-determining-the-subject-with-neither-about-nor-typeof" ;
+    cov:clauseTitle "8.1.1.4  Determining the subject with neither  @about  nor  @typeof" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-setting-the-current-subject .
+
+rdfa:Clause-h-inheriting-subject-from-resource a cov:Clause ;
+    cov:clauseNumber "h-inheriting-subject-from-resource" ;
+    cov:clauseTitle "8.1.1.4.1  Inheriting subject from  @resource" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-determining-the-subject-with-neither-about-nor-typeof ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-inheriting-an-anonymous-subject a cov:Clause ;
+    cov:clauseNumber "h-inheriting-an-anonymous-subject" ;
+    cov:clauseTitle "8.1.1.4.2  Inheriting an anonymous subject" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-determining-the-subject-with-neither-about-nor-typeof ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-s_completing_incomplete_triples a cov:Clause ;
+    cov:clauseNumber "h-s_completing_incomplete_triples" ;
+    cov:clauseTitle "8.2  Completing incomplete triples" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_rdfaindetail ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-object-resolution a cov:Clause ;
+    cov:clauseNumber "h-object-resolution" ;
+    cov:clauseTitle "8.3  Object resolution" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-s_rdfaindetail .
+
+rdfa:Clause-h-object-resolution-for-the-property-attribute a cov:Clause ;
+    cov:clauseNumber "h-object-resolution-for-the-property-attribute" ;
+    cov:clauseTitle "8.3.1  Object resolution for the  @property  attribute" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-object-resolution .
+
+rdfa:Clause-h-plain-literals-1 a cov:Clause ;
+    cov:clauseNumber "h-plain-literals-1" ;
+    cov:clauseTitle "8.3.1.1  Plain Literals" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-object-resolution-for-the-property-attribute .
+
+rdfa:Clause-h-language-tags a cov:Clause ;
+    cov:clauseNumber "h-language-tags" ;
+    cov:clauseTitle "8.3.1.1.1  Language Tags" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-plain-literals-1 ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-typed-literals-1 a cov:Clause ;
+    cov:clauseNumber "h-typed-literals-1" ;
+    cov:clauseTitle "8.3.1.2  Typed Literals" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-object-resolution-for-the-property-attribute ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-s-xml-literals a cov:Clause ;
+    cov:clauseNumber "h-s-xml-literals" ;
+    cov:clauseTitle "8.3.1.3   XML Literals" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-object-resolution-for-the-property-attribute ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-iri-object-resolution a cov:Clause ;
+    cov:clauseNumber "h-iri-object-resolution" ;
+    cov:clauseTitle "8.3.2  IRI object resolution" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-object-resolution .
+
+rdfa:Clause-h-using-resource-to-set-the-object a cov:Clause ;
+    cov:clauseNumber "h-using-resource-to-set-the-object" ;
+    cov:clauseTitle "8.3.2.1  Using  @resource  to set the object" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-iri-object-resolution ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-using-href-or-src-to-set-the-object a cov:Clause ;
+    cov:clauseNumber "h-using-href-or-src-to-set-the-object" ;
+    cov:clauseTitle "8.3.2.2  Using  @href  or  @src  to set the object" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-iri-object-resolution ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-s_Incomplete_Triples a cov:Clause ;
+    cov:clauseNumber "s_Incomplete_Triples" ;
+    cov:clauseTitle "8.3.2.3  Incomplete triples" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-iri-object-resolution ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-list-generation a cov:Clause ;
+    cov:clauseNumber "h-list-generation" ;
+    cov:clauseTitle "8.4  List Generation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_rdfaindetail ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-s_initialcontexts a cov:Clause ;
+    cov:clauseNumber "h-s_initialcontexts" ;
+    cov:clauseTitle "9.  RDFa Initial Contexts" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-s_vocab_expansion a cov:Clause ;
+    cov:clauseNumber "h-s_vocab_expansion" ;
+    cov:clauseTitle "10.  RDFa Vocabulary Expansion" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-h-s_vocab_expansion_details a cov:Clause ;
+    cov:clauseNumber "h-s_vocab_expansion_details" ;
+    cov:clauseTitle "10.1  Details of the RDFa Vocabulary Expansion" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_vocab_expansion ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-s_vocab_entailment a cov:Clause ;
+    cov:clauseNumber "h-s_vocab_entailment" ;
+    cov:clauseTitle "10.1.1   RDFa Vocabulary Entailment" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_vocab_expansion_details ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-s_expansion_control a cov:Clause ;
+    cov:clauseNumber "h-s_expansion_control" ;
+    cov:clauseTitle "10.2  Vocabulary Expansion Control of RDFa Processors" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_vocab_expansion ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-s_vocab_guidelines a cov:Clause ;
+    cov:clauseNumber "h-s_vocab_guidelines" ;
+    cov:clauseTitle "10.2.1  Notes to RDFa Vocabulary Implementations and Publishing" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-s_expansion_control ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-s_datatypes a cov:Clause ;
+    cov:clauseNumber "h-s_datatypes" ;
+    cov:clauseTitle "A.  CURIE Datatypes" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-h-xml-schema-definition a cov:Clause ;
+    cov:clauseNumber "h-xml-schema-definition" ;
+    cov:clauseTitle "A.1  XML Schema Definition" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-s_datatypes ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-xml-dtd-definition a cov:Clause ;
+    cov:clauseNumber "h-xml-dtd-definition" ;
+    cov:clauseTitle "A.2  XML DTD Definition" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-s_datatypes ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-vocabulary a cov:Clause ;
+    cov:clauseNumber "h-vocabulary" ;
+    cov:clauseTitle "B.  The RDFa Vocabulary" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-h-term-prefix-definitions-vocabulary a cov:Clause ;
+    cov:clauseNumber "h-term-prefix-definitions-vocabulary" ;
+    cov:clauseTitle "B.1  Term and Prefix Assignments" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-vocabulary ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-h-processor-graph-reporting a cov:Clause ;
+    cov:clauseNumber "h-processor-graph-reporting" ;
+    cov:clauseTitle "B.2  Processor Graph Reporting" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-vocabulary ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-vocabulary-relationship a cov:Clause ;
+    cov:clauseNumber "h-vocabulary-relationship" ;
+    cov:clauseTitle "B.3  Term for vocabulary expansion" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-vocabulary ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-a_history a cov:Clause ;
+    cov:clauseNumber "h-a_history" ;
+    cov:clauseTitle "C.  Changes" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-h-major-differences-since-the-last-published-recommentation a cov:Clause ;
+    cov:clauseNumber "h-major-differences-since-the-last-published-recommentation" ;
+    cov:clauseTitle "C.1  Major differences since the Last Published Recommentation" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-h-a_history ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-major-differences-with-rdfa-syntax-1.0 a cov:Clause ;
+    cov:clauseNumber "h-major-differences-with-rdfa-syntax-1.0" ;
+    cov:clauseTitle "C.2  Major differences with RDFa Syntax 1.0" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-a_history ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-a_acks a cov:Clause ;
+    cov:clauseNumber "h-a_acks" ;
+    cov:clauseTitle "D.  Acknowledgments" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-h-the-attributes a cov:Clause ;
+    cov:clauseNumber "h-the-attributes" ;
+    cov:clauseTitle "2.  The Attributes" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-h-vocab-typeof-and-property a cov:Clause ;
+    cov:clauseNumber "h-vocab-typeof-and-property" ;
+    cov:clauseTitle "2.1  vocab, typeof, and property" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-the-attributes ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-resource a cov:Clause ;
+    cov:clauseNumber "h-resource" ;
+    cov:clauseTitle "2.2  resource" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-the-attributes ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-prefix a cov:Clause ;
+    cov:clauseNumber "h-prefix" ;
+    cov:clauseTitle "2.3  prefix" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-the-attributes ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-h-s_intro a cov:Clause ;
+    cov:clauseNumber "h-s_intro" ;
+    cov:clauseTitle "1.  Introduction" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-docconf a cov:Clause ;
+    cov:clauseNumber "docconf" ;
+    cov:clauseTitle "2.1  Document Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-conformance ;
+    cov:owningPhase "P4" .
+
+rdfa:Clause-uaconf a cov:Clause ;
+    cov:clauseNumber "uaconf" ;
+    cov:clauseTitle "2.2  User Agent Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-h-conformance ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-s_xhtmlRules a cov:Clause ;
+    cov:clauseNumber "s_xhtmlRules" ;
+    cov:clauseTitle "3.  Additional RDFa Processing Rules" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P4" .
+
+rdfa:Clause-s_xhtmlrdfa a cov:Clause ;
+    cov:clauseNumber "s_xhtmlrdfa" ;
+    cov:clauseTitle "4.  XHTML+RDFa 1.1 Definition" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P4" .
+
+rdfa:Clause-s_metaAttributes a cov:Clause ;
+    cov:clauseNumber "s_metaAttributes" ;
+    cov:clauseTitle "5.  Metainformation Attributes Module" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-col_Metainformation a cov:Clause ;
+    cov:clauseNumber "col_Metainformation" ;
+    cov:clauseTitle "5.1  Metainformation Attributes Collection" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-s_metaAttributes ;
+    cov:owningPhase "P2" .
+
+rdfa:Clause-initialContext a cov:Clause ;
+    cov:clauseNumber "initialContext" ;
+    cov:clauseTitle "5.2  XHTML RDFa Initial Context" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-s_metaAttributes ;
+    cov:owningPhase "P3" .
+
+rdfa:Clause-a_xhtmlrdfa_schema a cov:Clause ;
+    cov:clauseNumber "a_xhtmlrdfa_schema" ;
+    cov:clauseTitle "A.  XHTML+RDFa XML Schema" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-a_Schema_xhtml_metaAttributes_module a cov:Clause ;
+    cov:clauseNumber "a_Schema_xhtml_metaAttributes_module" ;
+    cov:clauseTitle "A.1  XHTML Metainformation Attributes Module" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-a_xhtmlrdfa_schema ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-a_Schema_content_model a cov:Clause ;
+    cov:clauseNumber "a_Schema_content_model" ;
+    cov:clauseTitle "A.2  XHTML+RDFa Schema Content Model Module" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-a_xhtmlrdfa_schema ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-a_Schema_modules a cov:Clause ;
+    cov:clauseNumber "a_Schema_modules" ;
+    cov:clauseTitle "A.3  XHTML+RDFa Schema Modules" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-a_xhtmlrdfa_schema ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-a_Schema_driver a cov:Clause ;
+    cov:clauseNumber "a_Schema_driver" ;
+    cov:clauseTitle "A.4  XHTML+RDFa XML Schema Driver Module" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-a_xhtmlrdfa_schema ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-a_xhtmlrdfa_dtd a cov:Clause ;
+    cov:clauseNumber "a_xhtmlrdfa_dtd" ;
+    cov:clauseTitle "B.  XHTML+RDFa Document Type Definition" ;
+    cov:isLeaf false ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title .
+
+rdfa:Clause-a_DTD_xhtml_metaAttributes_module a cov:Clause ;
+    cov:clauseNumber "a_DTD_xhtml_metaAttributes_module" ;
+    cov:clauseTitle "B.1  XHTML Metainformation Attributes Module" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-a_xhtmlrdfa_dtd ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-a_DTD_content_model a cov:Clause ;
+    cov:clauseNumber "a_DTD_content_model" ;
+    cov:clauseTitle "B.2  XHTML+RDFa Content Model Module" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-a_xhtmlrdfa_dtd ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-a_DTD_driver a cov:Clause ;
+    cov:clauseNumber "a_DTD_driver" ;
+    cov:clauseTitle "B.3  XHTML+RDFa Driver Module" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:parentClause rdfa:Clause-a_xhtmlrdfa_dtd ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-a_xhtml11_catalog a cov:Clause ;
+    cov:clauseNumber "a_xhtml11_catalog" ;
+    cov:clauseTitle "B.4  SGML Open Catalog Entry for XHTML+RDFa" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-a_xhtmlrdfa_dtd ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-a_deployment a cov:Clause ;
+    cov:clauseNumber "a_deployment" ;
+    cov:clauseTitle "C.  Deployment Advice" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-a_history a cov:Clause ;
+    cov:clauseNumber "a_history" ;
+    cov:clauseTitle "D.  Change History" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P1" .
+
+rdfa:Clause-a_acks a cov:Clause ;
+    cov:clauseNumber "a_acks" ;
+    cov:clauseTitle "E.  Acknowledgments" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:parentClause rdfa:Clause-title ;
+    cov:owningPhase "P1" .

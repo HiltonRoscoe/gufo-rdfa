@@ -1,0 +1,299 @@
+@prefix rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Reference decisions, before any class. The table is docs/clause-map.md.
+# Modeled editions, 17 March 2015: RDFa Core 1.1 Third Edition, RDFa Lite 1.1
+# Second Edition, HTML+RDFa 1.1 Second Edition, XHTML+RDFa 1.1 Third Edition.
+# gUFO and markup are imports. They are not citation rows.
+# RDF 1.1 (25 February 2014) and OWL 2 Second Edition (11 December 2012) are
+# not imported. This namespace does not declare a graph, triple, IRI, blank
+# node, literal, or datatype. Vocabulary-expansion entailment is not
+# re-axiomatized. Those leaves are recorded and name
+# https://hiltonroscoe.com/ns/gufo/swstack#.
+# XML 1.0 Fourth Edition (16 August 2006) is not the Fifth Edition modeled by
+# https://hiltonroscoe.com/ns/gufo/xml#. No import and no subclass.
+# Namespaces in XML 1.0 Third Edition (8 December 2009) matches
+# https://hiltonroscoe.com/ns/gufo/xmlns#. A CURIE is not that QName. No import.
+# Namespaces in XML 1.1 Second Edition (16 August 2006) does not match that
+# model. No import.
+# HTML5, 28 October 2014, matches https://hiltonroscoe.com/ns/gufo/html#.
+# The narrowing is ontology/host-html.ttl, which imports html#elements.
+# A core attribute does not subclass html:Attribute: an RDFa attribute on a
+# non-HTML host does not inhere in an HTML element.
+# An XHTML+RDFa document is not an HTML5 document. See host-xhtml.ttl.
+# This spine imports only gUFO and markup.
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-RDFa spine"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "RDFa Core 1.1 Third Edition and the host-language recommendations of 17 March 2015. Definitions are original wording. rdfa:specQuote is unused."@en .
+
+rdfa:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Publication and languages
+# ---------------------------------------------------------------------------
+
+rdfa:RdfaRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "RDFa recommendation"@en ;
+    skos:definition "A W3C Recommendation that states RDFa Core 1.1 or a host-language RDFa recommendation of 17 March 2015."@en ;
+    cov:clauseNumber "w3c-recommendation-17-march-2015" .
+
+rdfa:RdfaLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "RDFa language"@en ;
+    skos:definition "The rule-set of RDFa Core 1.1: attributes, CURIE and term syntax, and the processing rules a host language incorporates."@en ;
+    cov:clauseNumber "h-s_motivation" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The publication that states the rules is an object."@en .
+
+rdfa:HostLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    owl:disjointWith rdfa:RdfaLanguage ;
+    rdfs:label "host language"@en ;
+    skos:definition "A formal language that incorporates the RDFa facilities and states which attributes its content model includes."@en ;
+    cov:clauseNumber "h-hostlangconf" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The host language is not the RDFa rule-set and not the host document."@en .
+
+# ---------------------------------------------------------------------------
+# Processor and the walk. The program is not the walk.
+# ---------------------------------------------------------------------------
+
+rdfa:RdfaProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "RDFa processor"@en ;
+    skos:definition "A program that reads a host document and applies the RDFa rules. It is not the walk of those rules."@en ;
+    cov:clauseNumber "h-processorconf" ;
+    rdfs:comment "Object, then Kind. No finer gUFO class: a processor is not a functional complex of the document, not a collection of documents, and not a quantity."@en .
+
+rdfa:RdfaProcessing a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith rdfa:RdfaProcessor ;
+    rdfs:label "RDFa processing"@en ;
+    skos:definition "An event in which a processor walks one host element and updates the evaluation context."@en ;
+    cov:clauseNumber "h-s_sequence" ;
+    rdfs:comment "Event, then EventType. A before/after step of the sequence is not a new class. The RDF graph that step would emit is not this class."@en .
+
+rdfa:ConformingProcessor a owl:Class , gufo:Role ;
+    rdfs:subClassOf rdfa:RdfaProcessor ;
+    rdfs:label "conforming RDFa processor"@en ;
+    skos:definition "An RDFa processor while it makes the mandatory facilities available to an application. The same program is still a processor when that claim is not under test."@en ;
+    cov:clauseNumber "h-processorconf" ;
+    rdfs:comment "Role of the processor kind. Anti-rigid."@en .
+
+# ---------------------------------------------------------------------------
+# Evaluation context. A situation, not a second document.
+# ---------------------------------------------------------------------------
+
+rdfa:EvaluationContext a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "evaluation context"@en ;
+    skos:definition "The situation of one processing step: the current base, parent subject, parent object, language, incomplete triples, list mappings, and local vocabulary."@en ;
+    cov:clauseNumber "h-evaluation-context" ;
+    rdfs:comment "Situation, then SituationType. The context is not the processor and not the host element."@en .
+
+rdfa:InitialContext a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf rdfa:EvaluationContext ;
+    rdfs:label "initial context"@en ;
+    skos:definition "The evaluation context a host language defines before the first element is visited, including its default vocabulary and prefix mappings."@en ;
+    cov:clauseNumber "h-s_initialcontexts" .
+
+# ---------------------------------------------------------------------------
+# Host document and element. Not an HTML5 document and not an XML element.
+# ---------------------------------------------------------------------------
+
+rdfa:HostDocument a owl:Class , owl:NamedIndividual , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith rdfa:RdfaLanguage ;
+    rdfs:label "host document"@en ;
+    skos:definition "A document in a host language that carries RDFa markup. It is a functional complex of host elements. It is not the RDFa rule-set."@en ;
+    cov:clauseNumber "h-document-conformance" ;
+    rdfs:comment "Object, then Kind. Not a subclass of an HTML5 document: a host document may be XML+RDFa or XHTML+RDFa."@en .
+
+rdfa:HostElement a owl:Class , owl:NamedIndividual , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "host element"@en ;
+    skos:definition "An element of a host document. RDFa attributes inhere in it. The element is not an attribute and not an RDF node."@en ;
+    cov:clauseNumber "h-markup-fragments-and-rdfa" ;
+    rdfs:comment "Object, then Kind. Alignment with an XML element or an HTML element is in the alignment module. This class subclasses neither."@en .
+
+rdfa:XmlRdfaDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf rdfa:HostDocument ;
+    rdfs:label "XML+RDFa document"@en ;
+    skos:definition "A host document that is well-formed XML and carries RDFa in the way Core states for XML+RDFa."@en ;
+    cov:clauseNumber "h-xmlrdfaconformance" .
+
+rdfa:RdfaLiteDocument a owl:Class , gufo:Role ;
+    rdfs:subClassOf rdfa:HostDocument ;
+    rdfs:label "RDFa Lite document"@en ;
+    skos:definition "A host document while it uses only the Lite attribute facilities: vocab, typeof, property, resource, and prefix. The same document remains a host document when it uses the rest of Core."@en ;
+    cov:clauseNumber "h-vocab-typeof-and-property" ;
+    rdfs:comment "Role of the host-document kind. Lite is not a second language."@en .
+
+# ---------------------------------------------------------------------------
+# Attributes. Intrinsic modes. The role set is closed.
+# ---------------------------------------------------------------------------
+
+rdfa:RdfaAttribute a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    owl:disjointWith rdfa:HostElement ;
+    rdfs:label "RDFa attribute"@en ;
+    skos:definition "A characteristic that inheres in one host element and carries one attribute role. It is not the element and not the lexical form."@en ;
+    cov:clauseNumber "h-rdfa-attributes" ;
+    rdfs:comment "Intrinsic mode, then Kind. Not a subclass of html:Attribute."@en .
+
+rdfa:inheresInHost a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:domain rdfa:RdfaAttribute ;
+    rdfs:range rdfa:HostElement ;
+    rdfs:label "inheres in host element"@en ;
+    skos:definition "Relates an RDFa attribute to the one host element that bears it."@en ;
+    cov:clauseNumber "h-rdfa-attributes" .
+
+rdfa:AttributeLexicalForm a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "attribute lexical form"@en ;
+    skos:definition "The character value of an RDFa attribute, including how white space separates tokens."@en ;
+    cov:clauseNumber "h-white_space" ;
+    rdfs:comment "Quality, then Kind. The value is a string, not the attribute."@en .
+
+rdfa:lexicalValue a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain rdfa:AttributeLexicalForm ;
+    rdfs:range xsd:string ;
+    rdfs:label "lexical value"@en ;
+    skos:definition "The string that is the lexical form of an RDFa attribute."@en ;
+    cov:clauseNumber "h-white_space" .
+
+rdfa:inheresInAttribute a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:domain rdfa:AttributeLexicalForm ;
+    rdfs:range rdfa:RdfaAttribute ;
+    rdfs:label "inheres in attribute"@en ;
+    skos:definition "Relates a lexical form to the RDFa attribute that bears it."@en ;
+    cov:clauseNumber "h-white_space" .
+
+rdfa:AttributeRole a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "attribute role"@en ;
+    skos:definition "One of the core RDFa attribute roles. The set is closed. A host language may add an attribute kind; that kind is not an extra member of this set."@en ;
+    cov:clauseNumber "h-attribute_roles" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The role is not a relator between the attribute and the element."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            rdfa:about rdfa:content rdfa:datatype rdfa:href rdfa:inlist
+            rdfa:prefix rdfa:property rdfa:rel rdfa:resource rdfa:rev
+            rdfa:src rdfa:typeof rdfa:vocab
+        )
+    ] .
+
+rdfa:about a rdfa:AttributeRole ; rdfs:label "about"@en .
+rdfa:content a rdfa:AttributeRole ; rdfs:label "content"@en .
+rdfa:datatype a rdfa:AttributeRole ; rdfs:label "datatype"@en .
+rdfa:href a rdfa:AttributeRole ; rdfs:label "href"@en .
+rdfa:inlist a rdfa:AttributeRole ; rdfs:label "inlist"@en .
+rdfa:prefix a rdfa:AttributeRole ; rdfs:label "prefix"@en .
+rdfa:property a rdfa:AttributeRole ; rdfs:label "property"@en .
+rdfa:rel a rdfa:AttributeRole ; rdfs:label "rel"@en .
+rdfa:resource a rdfa:AttributeRole ; rdfs:label "resource"@en .
+rdfa:rev a rdfa:AttributeRole ; rdfs:label "rev"@en .
+rdfa:src a rdfa:AttributeRole ; rdfs:label "src"@en .
+rdfa:typeof a rdfa:AttributeRole ; rdfs:label "typeof"@en .
+rdfa:vocab a rdfa:AttributeRole ; rdfs:label "vocab"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        rdfa:about rdfa:content rdfa:datatype rdfa:href rdfa:inlist
+        rdfa:prefix rdfa:property rdfa:rel rdfa:resource rdfa:rev
+        rdfa:src rdfa:typeof rdfa:vocab
+    ) .
+
+rdfa:hasRole a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain rdfa:RdfaAttribute ;
+    rdfs:range rdfa:AttributeRole ;
+    rdfs:label "has role"@en ;
+    skos:definition "Relates an RDFa attribute to the one core role it plays."@en ;
+    cov:clauseNumber "h-attribute_roles" .
+
+# ---------------------------------------------------------------------------
+# Names used in attribute values. Not QNames and not RDF terms.
+# ---------------------------------------------------------------------------
+
+rdfa:Curie a owl:Class , owl:NamedIndividual , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith rdfa:Term ;
+    rdfs:label "CURIE"@en ;
+    skos:definition "A compact expression that a processor expands with a prefix mapping. It is not a term."@en ;
+    cov:clauseNumber "h-s_curies" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Alignment with a QName is in the alignment module. This class does not import that ontology and is not a subclass of it."@en .
+
+rdfa:SafeCurie a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf rdfa:Curie ;
+    owl:disjointWith rdfa:Term ;
+    rdfs:label "safe CURIE"@en ;
+    skos:definition "A CURIE written so a processor can tell it from an IRI. It is still a CURIE, and it is not a term."@en ;
+    cov:clauseNumber "h-general-use-of-curies-in-attributes" .
+
+rdfa:Term a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "term"@en ;
+    skos:definition "A token that a processor expands with the active vocabulary, rather than with a prefix mapping."@en ;
+    cov:clauseNumber "h-s_terms" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Disjoint with CURIE."@en .
+
+rdfa:PrefixMapping a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "prefix mapping"@en ;
+    skos:definition "A mapping from a prefix token to an IRI reference, in scope for a host element. The mapping is not a relator and not the IRI."@en ;
+    cov:clauseNumber "h-scoping-of-prefix-mappings" .
+
+rdfa:VocabularyMapping a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "vocabulary mapping"@en ;
+    skos:definition "The association of a local vocabulary with the evaluation context. It is not the RDF entailment of that vocabulary."@en ;
+    cov:clauseNumber "h-s_vocab_guidelines" .
+
+rdfa:IncompleteTriple a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "incomplete triple"@en ;
+    skos:definition "A predicate recorded on an element whose object is supplied by a descendant. It is not an RDF triple."@en ;
+    cov:clauseNumber "h-s_completing_incomplete_triples" .
+
+rdfa:ListMapping a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "list mapping"@en ;
+    skos:definition "The association, in an evaluation context, of a predicate with the elements that a list attribute gathers. It is not an RDF list."@en ;
+    cov:clauseNumber "h-list-generation" .
+
+# ---------------------------------------------------------------------------
+# Constraints and violations
+# ---------------------------------------------------------------------------
+
+rdfa:RdfaConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "RDFa constraint"@en ;
+    skos:definition "A rule of RDFa processing or of a host-language content model. It is the same rule for every document."@en ;
+    cov:clauseNumber "h-conformance" .
+
+rdfa:RdfaViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "RDFa violation"@en ;
+    skos:definition "A situation in which an RDFa constraint fails of a host document or a processor."@en ;
+    cov:clauseNumber "h-processor-status" ;
+    rdfs:comment "Situation, then SituationType. The processor graph that reports the situation is not this class."@en .

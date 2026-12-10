@@ -1,0 +1,32 @@
+@prefix rdfa: <https://hiltonroscoe.com/ns/gufo/rdfa#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# XHTML+RDFa 1.1 Third Edition document conformance is the XHTML modularization
+# schema and DTD: the root local name is html and the default namespace is the
+# XHTML namespace. That document is not an HTML5 document of 28 October 2014,
+# and it is not an XHTML-syntax HTML5 document. This module does not import
+# https://hiltonroscoe.com/ns/gufo/html# and does not subclass html:HtmlDocument
+# or html:XhtmlSyntaxDocument. Alignment is in the alignment module.
+# This module imports only the spine.
+
+<https://hiltonroscoe.com/ns/gufo/rdfa#host-xhtml> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/rdfa#> ;
+    dc:title "gUFO-RDFa XHTML host"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "XHTML+RDFa 1.1 Third Edition, 17 March 2015. A new host-document subkind. Not an HTML5 document."@en .
+
+skos:definition a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty .
+
+rdfa:XhtmlRdfaDocument a owl:Class , owl:NamedIndividual , gufo:SubKind ;
+    rdfs:subClassOf rdfa:HostDocument ;
+    rdfs:label "XHTML+RDFa document"@en ;
+    skos:definition "A host document whose root element has the local name html, carries the XHTML default namespace, and satisfies the XHTML+RDFa 1.1 schema or DTD."@en ;
+    cov:clauseNumber "docconf" ;
+    rdfs:comment "Object, then SubKind of the host document. Not a subclass of an HTML5 document."@en .
